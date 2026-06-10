@@ -164,7 +164,7 @@ void DMA0_Channel0_Init(void)
     DMA_InitStruct_TypeDef DMA_InitStruct;
     DMA_StructInit(&DMA_InitStruct);
 
-    DMA_InitStruct.SrcAddress = (uint32_t)UART_RxBuffer;
+    DMA_InitStruct.SrcAddress = (uint32_t)UART_TxBuffer;
     DMA_InitStruct.SrcMode = DMA_MODE_NORMAL;
     DMA_InitStruct.SrcIncMode = DMA_INC_MODE_INCREMENT;
     DMA_InitStruct.SrcTransferWidth = DMA_TR_WIDTH_8BITS;
@@ -188,7 +188,7 @@ void DMA0_Channel0_Init(void)
     DMA_InitStruct.Priority = DMA_PRIORITY_7;
     DMA_InitStruct.FIFOMode = DMA_FIFO_MODE_0;
     DMA_InitStruct.LinkedListPointer = 0x0UL;
-    DMA_InitStruct.NbData = sizeof(UART_RxBuffer);
+    DMA_InitStruct.NbData = sizeof(UART_TxBuffer);
 
     /* Init DMA channel */
     DMA_Init(DMA0, DMA_CH0, &DMA_InitStruct);
@@ -301,6 +301,10 @@ void __attribute__ ((interrupt)) DMA0_IRQHandler(void)
     if (DMA_IsActiveIT_IntBlock(DMA0, DMA_CH2))  //RX Complete
     {
         DMA_ClearIT_IntBlock(DMA0, DMA_CH2);
+        /* Copy received data to TX buffer before starting TX,
+           so CH2 (AUTO_RELOAD) can safely receive new data into RxBuffer
+           while CH0 sends from the independent TxBuffer */
+        memcpy(UART_TxBuffer, UART_RxBuffer, sizeof(UART_RxBuffer));
         /* Start TX, Enable DMA channel */
         DMA_EnableChannel(DMA0, DMA_CH0);
     }

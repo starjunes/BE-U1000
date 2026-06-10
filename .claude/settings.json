@@ -71,7 +71,10 @@
       "PowerShell(& \"C:\\\\msys64\\\\usr\\\\bin\\\\bash.exe\" -lc \"dfu-util -a 2 -D 'd:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Projects/HAL_examples/UART/UART_printf/output/debug/UART_printf.bin' 2>&1\")",
       "PowerShell(& \"C:\\\\msys64\\\\usr\\\\bin\\\\bash.exe\" -lc \"timeout 10 cat /dev/ttyS72 2>&1 || stty -F /dev/ttyS72 115200 && timeout 10 cat /dev/ttyS72 2>&1\")",
       "PowerShell(Get-PnpDevice | Where-Object { $_.FriendlyName -match \"COM71|COM73|USB Serial Port\" } | Select-Object FriendlyName, InstanceId | Format-List)",
-      "PowerShell(& \"C:\\\\msys64\\\\usr\\\\bin\\\\bash.exe\" -lc \"export MSYSTEM=UCRT64; export PATH='/ucrt64/bin:/usr/local/bin:/usr/bin:/bin'; cd '/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Projects/HAL_examples/GPIO/GPIO_LEDBlink' && make BOARD=EVU_BA_2_5 2>&1\")"
+      "PowerShell(& \"C:\\\\msys64\\\\usr\\\\bin\\\\bash.exe\" -lc \"export MSYSTEM=UCRT64; export PATH='/ucrt64/bin:/usr/local/bin:/usr/bin:/bin'; cd '/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Projects/HAL_examples/GPIO/GPIO_LEDBlink' && make BOARD=EVU_BA_2_5 2>&1\")",
+      "PowerShell(Get-ChildItem \"D:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\source\" -Recurse -Depth 4 -File | Select-Object FullName | ForEach-Object { $_.FullName.Replace\\(\"D:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\\", \"\"\\) })",
+      "PowerShell($env:PATH = \"C:\\\\msys64\\\\usr\\\\bin;C:\\\\msys64\\\\opt\\\\riscv32\\\\bin;\" + $env:PATH; cd \"D:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\source\"; & \"C:\\\\msys64\\\\usr\\\\bin\\\\make.exe\" 2>&1)",
+      "PowerShell($env:PATH = \"C:\\\\msys64\\\\usr\\\\bin;C:\\\\msys64\\\\opt\\\\riscv32\\\\bin;\" + $env:PATH; cd \"D:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\source\"; & \"C:\\\\msys64\\\\usr\\\\bin\\\\make.exe\" -p 2>&1 | Select-String \"INCLUDES\" | Select-Object -First 5)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Administrator",
