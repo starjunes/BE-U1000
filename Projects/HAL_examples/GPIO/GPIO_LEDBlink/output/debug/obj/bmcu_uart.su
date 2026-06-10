@@ -1,4 +1,0 @@
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Inc/bmcu_uart.h:257:20:UART_SetBaudRate	0	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_uart.c:59:13:UART_DeInit	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_uart.c:86:13:UART_Init	48	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_uart.c:196:6:UART_StructInit	0	static

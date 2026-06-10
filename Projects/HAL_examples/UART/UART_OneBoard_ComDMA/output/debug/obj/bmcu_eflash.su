@@ -1,7 +1,0 @@
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:290:23:EFLASH_WaitForLastOperation	0	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:68:23:EFLASH_Init	32	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:141:23:EFLASH_ProgramWord	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:174:23:EFLASH_ReadWord	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:209:23:EFLASH_EraseSector	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:238:23:EFLASH_EraseBlock	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_eflash.c:266:23:EFLASH_EraseAll	16	static

@@ -1,3 +1,0 @@
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_i2c.c:65:13:I2C_DeInit	32	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_i2c.c:164:13:I2C_Init	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_i2c.c:278:6:I2C_StructInit	0	static

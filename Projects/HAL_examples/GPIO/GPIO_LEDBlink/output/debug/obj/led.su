@@ -1,5 +1,0 @@
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/led/led.c:41:1:bsp_led_init	48	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/led/led.c:70:1:bsd_led_deinit	48	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/led/led.c:88:1:bsp_led_on	0	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/led/led.c:94:1:bsp_led_off	0	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/led/led.c:100:1:bsp_led_toggle	0	static

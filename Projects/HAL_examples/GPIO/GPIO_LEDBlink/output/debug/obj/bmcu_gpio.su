@@ -1,3 +1,0 @@
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_gpio.c:36:13:GPIO_DeInit	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_gpio.c:78:13:GPIO_Init	16	static
-D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Drivers/HAL/Src/bmcu_gpio.c:96:6:GPIO_StructInit	0	static
