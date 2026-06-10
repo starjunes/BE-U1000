@@ -1,0 +1,39 @@
+FILE: BE-U1000 Datasheet v. 1.5.3.pdf
+PAGES: 56
+
+=== Page 1 ===
+  BE-U1000  
+Two CloudBEAR® BR -350 cores + CloudBEAR BM -310 core, 256 KB eFLASH, 32 KB SRAM,  
+160 KB  + 10 KB TCM (SRAM), embedded MicroPython, 10 timers, 3 ADC, 23 comm. controllers  
+ Datasheet  
+ 
+ 
+August  2025  ID: BE-U-DS-EN#1739 . Version 1.5. 3  1/56 
+This is information on a product  www.baikalelectronics.ru   
+Features  
+2 CloudBEAR BR -350 cores : 
+ Maximum o perating frequency – 200 MHz  
+ RISC -V architecture  
+ 32 KB L1 instruction cache  
+ Performance  – 3.42 CoreMark/ MHz  (on one  
+core)  
+ ROM:  
+o 64 KB for core  0 
+o 32 KB for core  1 
+ Sharing  a 160 KB  TCM  memo
+
+=== Page 2 ===
+ 
+ 
+Contents  BE-U1000  
+ 
+  
+ 
+ 2/56 ID: BE-U-DS-EN#1739 . Version  1.5.3  
+ 
+ Contents  
+LIST OF TABLES  ................................ ................................ ................................ ...............................  4 
+LIST OF FIGURES  ................................ ................................ ................................ .............................  5 
+1 INTRODUCTION  ................................ ................................ ................................ ...........................  6 
+2 DESCRIPTION  ................................ .............
+

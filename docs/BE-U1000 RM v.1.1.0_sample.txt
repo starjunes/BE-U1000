@@ -1,0 +1,46 @@
+FILE: BE-U1000 RM v.1.1.0.pdf
+PAGES: 663
+
+=== Page 1 ===
+ 
+   
+ 
+ 
+BE-U1000  
+Reference Manual  
+Document ID: BE -U-RM#1740  Revision 1.1.0 February  4, 2026  
+ 
+ 
+  
+ 
+BE-U1000  
+Reference Manual  
+Document  ID: BE-U-RM#1740  
+BAIKAL ELECTRONICS, JSC.  Registration code : 7707767484  
+ 
+ 
+Revision  1.1.0 
+February  4, 2026 
+© 2025 BAIKAL 
+ELECTRONICS, JSCPage 1/663
+
+=== Page 2 ===
+ 
+   
+ 
+ 
+BE-U1000  
+Reference Manual  
+Document ID: BE -U-RM#1740  Revision 1.1.0 February  4, 2026  
+ 
+ 
+  
+The content of the document is protected under the copyright law of the Russian Federation and 
+International Copyright Law. BAIKAL ELECTRONICS JSC is the holder of exclusive rights to this 
+document.
+This document should not be modified in any way unless prior written consent is granted by BAIKAL 
+ELECTRONICS JSC.
+BAIKAL ELECTRONICS JSC reserves the right to modify or complement this and related documents 
+without prior notice.
+BAIKAL ELECTRONICS JSC is not liable for any losses that 
+

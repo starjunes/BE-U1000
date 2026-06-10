@@ -1,0 +1,4 @@
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/tusb320/i2c2.c:34:1:bsp_i2c2_init	64	static
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/tusb320/i2c2.c:82:10:bsp_i2c2_write	0	static
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/tusb320/i2c2.c:108:1:bsp_i2c2_read	0	static
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/tusb320/i2c2.c:145:1:bsp_i2c2_flush	16	static

@@ -1,0 +1,4 @@
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/serial/serial.c:45:1:bsp_serial_init	64	static
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/serial/serial.c:71:1:bsp_serial_deinit	16	static
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/serial/serial.c:80:1:bsp_serial_putchar	0	static
+D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/BSP/Components/serial/serial.c:89:1:bsp_serial_getchar	0	static
