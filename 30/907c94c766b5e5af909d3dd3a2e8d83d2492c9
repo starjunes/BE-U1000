@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "30907c94c766b5e5af909d3dd3a2e8d83d2492c9",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
