@@ -1,0 +1,57 @@
+source/hal/main/c/main.c
+  s_f80240e2af889e::t_35fe37f0b2b93b 53
+  s_f80240e2af889e::t_7c23ebad83c1c1 1-46,48-52,54-58
+  s_f80240e2af889e::t_5ba248d4135d4f 47
+source/hal/debug/h/yx_debug.h
+  s_f80240e2af889e::t_e383012031fe72 1-24
+source/hal/main/c/clock_config.c
+  s_f80240e2af889e::t_9e3dc5f47a3bfb 43
+  s_f80240e2af889e::t_2e48bdbaf8492a 1-42,44
+source/hal/debug/c/yx_debug.c
+  s_f80240e2af889e::t_36e213f34a0f5a 1-52
+source/Makefile
+  s_f80240e2af889e::t_b4b09aba1f6622 23
+  s_f80240e2af889e::t_a9171271c78c8d 13
+  s_f80240e2af889e::t_0f03bd6911d8d6 21-22,24-29
+  s_f80240e2af889e::t_d6e9d780db8c3c 9
+  s_f80240e2af889e::t_bbb12a5a78d3c0 1-8,10-12,14-15,18-20,30-34
+  s_f80240e2af889e::t_97b4ed903cd0e0 16-17
+source/hal/toolbox/h/yx_include.h
+  s_f80240e2af889e::t_610e4d0b3b40d1 1-17
+source/hal/kernal/h/os_include.h
+  s_f80240e2af889e::t_f786b6345e158d 1-34
+source/hal/main/h/clock_config.h
+  s_f80240e2af889e::t_80d65680ee42cd 1-14
+source/syscalls.c
+  s_f80240e2af889e::t_c750c7004483b7 1-97
+source/hal/kernal/h/os_config.h
+  s_f80240e2af889e::t_490e33d936e4a2 87-88
+  s_f80240e2af889e::t_2dbc7026cc36c3 76-78
+source/hal/kernal/h/os_bsp.h
+  s_f80240e2af889e::t_f8e4092ef193c1 59-64
+source/hal/kernal/c/os_bsp.c
+  s_f80240e2af889e::t_e1b8e242a8da56 12
+  s_f80240e2af889e::t_8631616fd99ad9 93,98,100
+  s_f80240e2af889e::t_220220e1dd49ce 1-11,14-19,21-30,32-39,41-47,49-52,54,56-67,69,71-78
+  s_f80240e2af889e::t_04f2fdd702e1f0 20,53,55,68,70
+  s_f80240e2af889e::t_55df3132450da9 31,40,48
+  s_f80240e2af889e::t_568e48a20578b8 13
+  s_f80240e2af889e::t_90f731cba5180e 84-92,94-97,99,101-102
+  s_f80240e2af889e::t_f44c74d5998c38 79-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "0c692c79ca68c2f96b8ae9bed86827f11c1c4d85",
+  "prompts": {},
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
