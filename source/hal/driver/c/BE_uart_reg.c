@@ -29,6 +29,11 @@ static const UART_TBL_T s_uart_tbl[] = {
     {0}
 };
 
+/**
+ * @brief   获取指定串口的寄存器表信息
+ * @param   com: 串口编号 (0 ~ UART_COM_MAX-1)
+ * @return  指向 UART_TBL_T 结构体的指针，参数无效时返回 NULL
+ */
 const UART_TBL_T *BE_UART_GetRegTblInfo(INT8U com)
 {
     if (com >= UART_COM_MAX) return 0;

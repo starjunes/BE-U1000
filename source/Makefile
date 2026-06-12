@@ -17,6 +17,9 @@ SRC_DIR += $(CURDIR)   # syscalls.c
 
 # Exclude ARM-specific files (will be replaced by BE-U1000 versions)
 
+# Additional HAL drivers not in bsp.mk
+CSRC += $(SDK_DIR)/Drivers/HAL/Src/bmcu_dma.c
+
 # Include the main makefile
 include $(SDK_DIR)/Tools/build/common.mk
 
