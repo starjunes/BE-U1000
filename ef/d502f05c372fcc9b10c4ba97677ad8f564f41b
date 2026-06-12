@@ -1,0 +1,56 @@
+source/hal/driver/c/BE_uart_drv.c
+  s_f80240e2af889e::t_e58cd6401f43ac 571-575
+  s_f80240e2af889e::t_d2d5f7b2952dcd 655-657,663-675,683-695
+  s_f80240e2af889e::t_48c0ec381c0ea5 534-538,556-560
+  s_f80240e2af889e::t_c87e26c934aa6e 345-397
+  s_dabbd6100c2f2f::t_ed2b7fa3739a05 14
+  s_dabbd6100c2f2f::t_9fd247c2105bd8 420-421
+  s_f80240e2af889e::t_f2aa9457fed1a3 93-180,184-252,255-258,264-265,267-274,277-285,287-300,302-310,317-344
+  s_f80240e2af889e::t_1683b2e6dda442 514-518
+  s_f80240e2af889e::t_3b73075e81101f 20
+  s_f80240e2af889e::t_0da2dca5b03fd4 453,464-466,469-472,487-497
+  s_f80240e2af889e::t_f475a9d8584d89 456,467
+  s_f80240e2af889e::t_ae5478867dc03c 459-463,468
+  s_f80240e2af889e::t_af5a16678087a5 635,640-652
+  s_f80240e2af889e::t_24c0c8319c37c3 636-639
+  s_f80240e2af889e::t_9e0cdf1b3331b3 37
+  s_f80240e2af889e::t_16695e9b450d3b 676-682
+  s_f80240e2af889e::t_ed99bd4089e4bd 181-183
+  s_f80240e2af889e::t_82b716c0337262 38
+  s_f80240e2af889e::t_16d2deea9a224e 253-254,259-263,266,275-276,286,301,311-316
+source/Makefile
+  s_f80240e2af889e::t_bdd53931698ac9 20-22
+source/hal/driver/c/BE_uart_reg.c
+  h_0e58adccd67c5a 32-36
+source/hal/driver/h/BE_uart_reg.def
+  s_f80240e2af889e::t_4f798298d5d10a 14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "efd502f05c372fcc9b10c4ba97677ad8f564f41b",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_dabbd6100c2f2f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298bce82-a644-48c3-b9d1-1410b7abc0eb",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    },
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
