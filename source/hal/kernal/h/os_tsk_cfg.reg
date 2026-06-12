@@ -7,52 +7,25 @@
 *******************************************************************************
 **             Revision history
 **---------------------------------------------------------------------------------------------------
-**| 2013/03/09 | 叶德焰 |  创建文件
+**| 2026/06/12 | 刘俊 |  创建文件
 *******************************************************************************/
 
 
-/*------------------- HAL任务 --------------------------------------------*/
+/*------------------- HAL任务 (BE-U1000 port) -----------------------------*/
 BEGIN_TSK_DEF(TSK_ID_HAL)
     TSK_INIT_DEF(TSK_ID_HAL, YX_HAL_InitTsk)
-    TSK_INIT_DEF(TSK_ID_HAL, HAL_WDG_InitDrv)
     TSK_INIT_DEF(TSK_ID_HAL, YX_HEAPMEM_Init)
     TSK_INIT_DEF(TSK_ID_HAL, YX_DYM_Init)
-    TSK_INIT_DEF(TSK_ID_HAL, AC_GPIO_InitDrv)
-    TSK_INIT_DEF(TSK_ID_HAL, HAL_FLASH_InitDrv)
-    // TSK_INIT_DEF(TSK_ID_HAL, AC_BKP_InitDrv)
-    TSK_INIT_DEF(TSK_ID_HAL, AC_UART_InitDrv)
-    TSK_INIT_DEF(TSK_ID_HAL, AC_I2C_InitDrv)
-    TSK_INIT_DEF(TSK_ID_HAL, AC_EXTI_InitDrv)
-    TSK_INIT_DEF(TSK_ID_HAL, AC_ADC_InitDrv)
-    #if EN_GSENSOR > 0
-    TSK_INIT_DEF(TSK_ID_HAL, HAL_HIT_InitDrv)
-    #endif
-    #if EN_CAN > 0
-    TSK_INIT_DEF(TSK_ID_HAL, HAL_CAN_InitDrv)
-    #endif
+    TSK_INIT_DEF(TSK_ID_HAL, BE_UART_InitDrv)       /* ← was AC_UART_InitDrv */
+    // TODO: BE_GPIO_InitDrv, BE_FLASH_InitDrv, BE_I2C_InitDrv...
 END_TSK_DEF(TSK_ID_HAL)
 
-/*------------------- DAL任务 --------------------------------------------*/
+/*------------------- DAL任务 (stubs for now) -----------------------------*/
 BEGIN_TSK_DEF(TSK_ID_DAL)
     TSK_INIT_DEF(TSK_ID_DAL, YX_DAL_InitTsk)
-    TSK_INIT_DEF(TSK_ID_DAL, DAL_PP_InitDrv)
-    TSK_INIT_DEF(TSK_ID_DAL, DAL_INPUT_InitDrv)
-    TSK_INIT_DEF(TSK_ID_DAL, DAL_OUTPUT_InitDrv)
-    // TSK_INIT_DEF(TSK_ID_DAL, DAL_PULSE_InitDrv) // 该模块已经存在bug，暂时不使用
-    #if EN_GSENSOR > 0
-    TSK_INIT_DEF(TSK_ID_DAL, DAL_HIT_InitDrv)
-    #endif
 END_TSK_DEF(TSK_ID_DAL)
 
-/*------------------- APP任务 --------------------------------------------*/
+/*------------------- APP任务 (stubs for now) -----------------------------*/
 BEGIN_TSK_DEF(TSK_ID_APP)
     TSK_INIT_DEF(TSK_ID_APP, YX_APP_InitTsk)
-    TSK_INIT_DEF(TSK_ID_APP, YX_InitResetRecord)
-    TSK_INIT_DEF(TSK_ID_APP, YX_POWER_MAN_Init)
-    TSK_INIT_DEF(TSK_ID_APP, YX_MMI_InitDrv)
-    TSK_INIT_DEF(TSK_ID_APP, YX_CAN_InitDrv)
-    #if EN_NM > 0
-    TSK_INIT_DEF(TSK_ID_APP, YX_NM_Init)
-    #endif
-    TSK_INIT_DEF(TSK_ID_APP, YX_CAR_CTRL_Init)
 END_TSK_DEF(TSK_ID_APP)

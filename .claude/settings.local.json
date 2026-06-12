@@ -1,7 +1,14 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python -c ' *)"
+      "Bash(python -c ' *)",
+      "Bash(pip install *)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"from pypdf import PdfReader; print\\('pypdf ok'\\)\")",
+      "Bash(pdftotext -layout -f 1 -l 100 \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/rm_pages.txt\")",
+      "Read(//tmp/**)",
+      "Bash(pdftotext -layout -f 68 -l 75 \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/pinmux.txt\")",
+      "Bash(pdftotext -layout \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/rm_full.txt\")"
     ]
   }
 }

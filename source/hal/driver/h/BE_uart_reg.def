@@ -1,0 +1,15 @@
+/**
+ *****************************************************************************
+ *  @file       source/hal/driver/h/BE_uart_reg.def
+ *  @brief      BE-U1000 UART pin/channel registration table
+ *
+ *              Format: UART_DEF(COM, ENABLE, UART, PORT, PIN_TX, AF_TX, PIN_RX, AF_RX, DMA_TX, DMA_RX)
+ *
+ *              EVU_BA_2_5: UART0 on PA6(TX)/PA7(RX), AF1, 115200 8N1
+ *****************************************************************************
+ */
+
+BEGIN_UART_CFG
+    /* Debug UART: PA6=TX AF1, PA7=RX AF1 */
+    UART_DEF(UART_COM_0, 1, BSP_UART_INSTANCE, CRU_PORT_A, 6, 1, 7, 1, 0, 0)
+END_UART_CFG

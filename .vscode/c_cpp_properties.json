@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "name": "BE-U1000 RISC-V",
+            "includePath": [
+                "${workspaceFolder}/source",
+                "${workspaceFolder}/source/hal/main/h",
+                "${workspaceFolder}/source/hal/main/c",
+                "${workspaceFolder}/source/hal/debug/h",
+                "${workspaceFolder}/source/hal/debug/c",
+                "${workspaceFolder}/source/hal/kernal/h",
+                "${workspaceFolder}/source/hal/kernal/c",
+                "${workspaceFolder}/source/hal/toolbox/h",
+                "${workspaceFolder}/source/hal/toolbox/c",
+                "${workspaceFolder}/source/hal/driver/h",
+                "${workspaceFolder}/source/hal/driver/c",
+                "${workspaceFolder}/source/dal/c",
+                "${workspaceFolder}/source/app/c",
+                "${workspaceFolder}/Drivers/BASIS/Core/Include",
+                "${workspaceFolder}/Drivers/BASIS/Device/BMCU/Include",
+                "${workspaceFolder}/Drivers/HAL/Inc",
+                "${workspaceFolder}/BSP/EVU_BA_2_5",
+                "${workspaceFolder}/BSP/Components/serial",
+                "${workspaceFolder}/BSP/Components/led",
+                "${workspaceFolder}/BSP/Components/button"
+            ],
+            "defines": [
+                "BE_U1000",
+                "EVU_BA_2_5",
+                "CORE_0",
+                "CORE_BR350S1",
+                "_RV32_C0_",
+                "__BMCU_ROM1_DSP_H",
+                "MCU_MODEL=\"BE_U1000\"",
+                "BOARD=\"EVU_BA_2_5\"",
+                "CORE_NUM=\"CORE_0\""
+            ],
+            "compilerPath": "${workspaceFolder}/Tools/toolchain/riscv32-none-elf/bin/riscv32-none-elf-gcc.exe",
+            "cStandard": "c11",
+            "intelliSenseMode": "linux-gcc-riscv32"
+        }
+    ],
+    "version": 4
+}

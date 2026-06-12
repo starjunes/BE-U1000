@@ -131,7 +131,7 @@ void OS_Reset(INT8U event, char *filename, INT32U line)
             if (--count == 0) {
                 ClearWatchdog();
                 //#if DEBUG_ERR == 0
-                NVIC_SystemReset();
+                SystemReset();
                 //#endif
             }
         }

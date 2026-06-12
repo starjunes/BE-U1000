@@ -62,6 +62,13 @@ INT8U OS_InstallTickFun(void (*fun)(void));
 ********************************************************************/
 void ClearWatchdog(void);
 
+/*******************************************************************
+** 函数名称:  SystemReset
+** 函数描述:   Software system reset via WDT timeout
+**            (RISC-V has no NVIC; replaces NVIC_SystemReset on ARM)
+********************************************************************/
+void SystemReset(void);
+
 #endif
 
 /*************END OF FILE****/

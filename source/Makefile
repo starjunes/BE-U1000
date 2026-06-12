@@ -10,11 +10,12 @@ SRC_DIR += $(CURDIR)/hal/main/c
 SRC_DIR += $(CURDIR)/hal/debug/c
 SRC_DIR += $(CURDIR)/hal/kernal/c
 SRC_DIR += $(CURDIR)/hal/toolbox/c
+SRC_DIR += $(CURDIR)/hal/driver/c
+SRC_DIR += $(CURDIR)/dal/c
+SRC_DIR += $(CURDIR)/app/c
 SRC_DIR += $(CURDIR)   # syscalls.c
 
 # Exclude ARM-specific files (will be replaced by BE-U1000 versions)
-CSRC_EXCLUDE += $(CURDIR)/hal/main/c/yx_hal_tsk.c
-CSRC_EXCLUDE += $(CURDIR)/hal/kernal/c/os_reg.c
 
 # Include the main makefile
 include $(SDK_DIR)/Tools/build/common.mk
@@ -24,6 +25,7 @@ INC_DIR += $(CURDIR)/hal/main/h
 INC_DIR += $(CURDIR)/hal/debug/h
 INC_DIR += $(CURDIR)/hal/kernal/h
 INC_DIR += $(CURDIR)/hal/toolbox/h
+INC_DIR += $(CURDIR)/hal/driver/h
 
 # Rebuild INCLUDES with updated INC_DIR
 INCLUDES := $(addprefix -I,$(INC_DIR))
