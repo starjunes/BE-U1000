@@ -1,0 +1,92 @@
+source/hal/BElib/Drivers/HAL/Inc/bmcu_dma.h
+  s_dabbd6100c2f2f::t_ae401aed526b28 131-132
+  s_dabbd6100c2f2f::t_ae9e216f83c2c7 125-130
+source/hal/driver/h/BE_uart_reg.def
+  s_f80240e2af889e::t_1ebadd5fae79c9 15
+  s_f80240e2af889e::t_d528f81fa2f695 6
+  s_dabbd6100c2f2f::t_2ec3ae9c4c2aef 16
+  h_0e58adccd67c5a 9,19,21,25-57
+  s_f80240e2af889e::t_d393577b51fecd 17
+  s_f80240e2af889e::t_90324b5a09dea0 22-24
+  s_f80240e2af889e::t_aad7d6bde8b2e7 58-59
+  s_f80240e2af889e::t_e442dee88101a2 18
+source/hal/driver/h/BE_dma_drv.h
+  s_f80240e2af889e::t_55ffb57a33c221 28
+  s_f80240e2af889e::t_e97d5a9ac5af86 1-15,19-26,31-57
+  s_f80240e2af889e::t_f31171e5eff448 16-18,27,29-30
+source/hal/driver/c/BE_uart_reg.c
+  s_f80240e2af889e::t_38c5e49bea3158 22,24
+source/hal/driver/c/BE_dma_drv.c
+  s_f80240e2af889e::t_92904f3d0093ab 286-287,289,294,297-298,305-306,313-315
+  s_f80240e2af889e::t_1c4f8b908f8687 299-301,307-309
+  s_f80240e2af889e::t_35646339a7a4b8 23-27,45
+  s_f80240e2af889e::t_19960409beb7fa 22,28-44
+  s_f80240e2af889e::t_0bdbee10c0ac81 58-59
+  s_f80240e2af889e::t_e5a0c1a0e8050b 270-271,273-274,277-278
+  s_f80240e2af889e::t_bfeb5f03bf71c1 228,230
+  s_f80240e2af889e::t_f95696cae4bbd3 1-21,46-57,60-65,67-68,71-100,102,107,110-117,119-120,123-150,152,154,159-170,172-173,176,178-207,209,212,215-227,229,231-269,272,275-276,279-285,288,290-293,295-296,302-304,310-312
+  s_f80240e2af889e::t_ffde3c4010b4af 66,70,101,103-106,108-109
+  s_f80240e2af889e::t_d4ffed1b1730be 118,122,151,153,155-158
+  s_f80240e2af889e::t_d18b0b320f6675 121
+  s_f80240e2af889e::t_b9f19cc3bfdc0f 171,174-175,177,208,210-211,213-214
+  s_f80240e2af889e::t_9b4960d619300f 69
+source/app/stub/yx_app_stress_test.c
+  s_f80240e2af889e::t_e0df7cf3231d78 84-85
+  s_f80240e2af889e::t_f8eb5a0b6dc3ee 55-59
+  s_f80240e2af889e::t_41a947b4df88bb 37-39
+  h_0e58adccd67c5a 104-105
+  s_f80240e2af889e::t_ef4d32932bd5cd 1-36,40-54,60-83,86-92,94-103,106
+  s_f80240e2af889e::t_2d41347901ff34 93
+source/hal/kernal/h/os_tsk_cfg.reg
+  s_f80240e2af889e::t_9f7e82ff017df9 31
+  s_f80240e2af889e::t_1553cb209e733e 19
+source/hal/kernal/h/os_msg_cfg.reg
+  s_f80240e2af889e::t_ab243c3a901477 17,19
+source/hal/driver/h/BE_uart_reg.h
+  s_dabbd6100c2f2f::t_feb24a18958bf4 22-24
+source/hal/driver/c/BE_uart_drv.c
+  s_f80240e2af889e::t_bd3bee2f0e423f 122
+  s_f80240e2af889e::t_390a42bd30acd0 4,6-8,16,35,44-69,243-245,249-254,256-257,259-260,281,300-301,318-319,340-341,357-358
+  s_dabbd6100c2f2f::t_e688962c507043 255,258
+  s_f80240e2af889e::t_34bc3a185e5ace 125,127,130-131,136-137,140-149
+  s_f80240e2af889e::t_82b6e517f8ddce 246
+  s_f80240e2af889e::t_911393b8bb4ef4 100,102-105
+  s_dabbd6100c2f2f::t_59a7858fe0a727 240-241
+  s_f80240e2af889e::t_768cf787218fae 153,156,158-163,167,169-174
+  s_f80240e2af889e::t_c6e7e456dcbf7f 247-248
+  s_f80240e2af889e::t_07f9a7b110e3f4 120-121
+  s_f80240e2af889e::t_48325dfff4e64d 85,87,89,99
+  s_f80240e2af889e::t_92053ba551f684 107-112,118
+  s_f80240e2af889e::t_306e78c9b24d68 409-410,412-414,416,420-423,426-428,436-437
+  s_f80240e2af889e::t_7c107289ca468e 40-43
+  s_f80240e2af889e::t_68eeb12e14d3ee 236,239,242,261,263-264
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "5e875ec20762d8f8d8deb24d11c28e274ac0505b",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_dabbd6100c2f2f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298bce82-a644-48c3-b9d1-1410b7abc0eb",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    },
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
