@@ -16,7 +16,7 @@ BEGIN_TSK_DEF(TSK_ID_HAL)
     TSK_INIT_DEF(TSK_ID_HAL, YX_HAL_InitTsk)
     TSK_INIT_DEF(TSK_ID_HAL, YX_HEAPMEM_Init)
     TSK_INIT_DEF(TSK_ID_HAL, YX_DYM_Init)
-    TSK_INIT_DEF(TSK_ID_HAL, BE_UART_InitDrv)       /* ← was AC_UART_InitDrv */
+    TSK_INIT_DEF(TSK_ID_HAL, BE_UART_InitDrv)         /* ← was AC_UART_InitDrv */
     // TODO: BE_GPIO_InitDrv, BE_FLASH_InitDrv, BE_I2C_InitDrv...
 END_TSK_DEF(TSK_ID_HAL)
 
@@ -28,4 +28,5 @@ END_TSK_DEF(TSK_ID_DAL)
 /*------------------- APP任务 (stubs for now) -----------------------------*/
 BEGIN_TSK_DEF(TSK_ID_APP)
     TSK_INIT_DEF(TSK_ID_APP, YX_APP_InitTsk)
+    TSK_INIT_DEF(TSK_ID_APP, YX_APP_STRESS_Init)
 END_TSK_DEF(TSK_ID_APP)

@@ -45,10 +45,6 @@ int main(void)
         OS_TmrTskEntry();
         OS_MsgSchedEntry();
         OS_ErrTskEntry();
-
-        /* System tick driven by CLINT mtime (Timer_IRQHandler, 1ms period) */
-        printf("[APP] SysTick=%u - UART printf OK\r\n", (unsigned int)g_systicks);
-        __delay_ms(1000);
     }
 
     return 0;

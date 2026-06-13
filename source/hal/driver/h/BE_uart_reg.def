@@ -3,14 +3,57 @@
  *  @file       source/hal/driver/h/BE_uart_reg.def
  *  @brief      BE-U1000 UART pin/channel registration table
  *
- *              Format: UART_DEF(COM, ENABLE, UART, PORT, PIN_TX, AF_TX, PIN_RX, AF_RX, DMA_TX, DMA_RX)
+ *              Format: UART_DEF(COM, ENABLE, UART, PORT, PIN_TX, AF_TX, PIN_RX, AF_RX, DMA_INST, DMA_TX, DMA_RX)
  *
  *              EVU_BA_2_5: UART0 on PA6(TX)/PA7(RX), AF1, 115200 8N1
+ 
  *****************************************************************************
  */
 
 BEGIN_UART_CFG
     /* Debug UART: PA6=TX AF1, PA7=RX AF1 */
-    /* DMA: TX=CH0(HS8), RX=CH2(HS9) — DMA0 */
-    UART_DEF(UART_COM_0, 1, BSP_UART_INSTANCE, CRU_PORT_A, 6, 1, 7, 1, DMA_CH0, DMA_CH2)
+    /* DMA: DMA0, TX=CH0(HS8), RX=CH2(HS9) */
+    UART_DEF(UART_COM_0, 1, (void *)UART0, CRU_PORT_A, 6, 1, 7, 1, DMA_INST0, DMA_CH0, DMA_CH2)
+
+    /* Loopback test: UART1 TX=PA10(AF2), RX=PA11(AF2), DMA0 CH4(TX,HS10) CH5(RX,HS11) */
+    UART_DEF(UART_COM_1, 1, (void *)UART1, CRU_PORT_A, 10, 2, 11, 2, DMA_INST_NONE, DMA_CH_NONE, DMA_CH_NONE)
 END_UART_CFG
+
+/*
+ * Reference: BE-U1000 DMA handshake mapping (from bmcu_dma.h)
+ *
+ +-----------------------------------------------------------------------------------------------+
+    |    APB0    |    APB1    |    APB2    |    AHB     |         DMA0        |         DMA1        |
+    | Peripheral | Peripheral | Peripheral | Peripheral | Tx HW HS | Rx HW HS | Tx HW HS | Rx HW HS |
+    +-----------------------------------------------------------------------------------------------+
+    |    I2C0    |            |            |            |    0     |    1     |          |          |
+    |    I2C1    |            |            |            |    2     |    3     |          |          |
+    |    I2S0    |            |            |            |    4     |    5     |          |          |
+    |    QSPI0   |            |            |            |    6     |    7     |          |          |
+    |    SPIM0   |            |            |            |    4     |    5     |          |          |
+    |    SPIS0   |            |            |            |    6     |    7     |          |          |
+    |    UART0   |            |            |            |    8     |    9     |          |          |
+    |    UART1   |            |            |            |    10    |    11    |          |          |
+    |    UART2   |            |            |            |    2     |    3     |          |          |
+    +-----------------------------------------------------------------------------------------------+
+    |            |    I2C2    |            |            |          |          |    0     |    1     |
+    |            |    I2C3    |            |            |          |          |    2     |    3     |
+    |            |    I2S1    |            |            |          |          |    4     |    5     |
+    |            |    QSPI1   |            |            |          |          |    6     |    7     |
+    |            |    SPIM1   |            |            |          |          |    4     |    5     |
+    |            |    SPIS1   |            |            |          |          |    6     |    7     |
+    |            |    UART3   |            |            |          |          |    8     |    9     |
+    |            |    UART4   |            |            |          |          |    10    |    11    |
+    |            |    UART5   |            |            |          |          |    2     |    3     |
+    +-----------------------------------------------------------------------------------------------+
+    |            |            |    ADC0    |            |          |    13    |          |          |
+    |            |            |    ADC1    |            |          |    15    |          |          |
+    |            |            |    ADC2    |            |          |          |          |    13    |
+    |            |            |    PWMA0   |            |    12    |          |          |          |
+    |            |            |    PWMA1   |            |          |          |    12    |          |
+    |            |            |    PWMA2   |            |    14    |          |          |          |
+    |            |            |    PWMA3   |            |          |          |    14    |          |
+    |            |            |    UART6   |            |    0     |    1     |          |          |
+    |            |            |    UART7   |            |          |          |    0     |    1     |
+    +-----------------------------------------------------------------------------------------------+
+ */

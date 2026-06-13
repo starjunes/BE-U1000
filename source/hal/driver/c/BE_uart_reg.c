@@ -19,9 +19,9 @@
 #endif
 
 #define BEGIN_UART_CFG
-#define UART_DEF(_COM_, _ENABLE, _UART, _PORT, _PIN_TX, _AF_TX, _PIN_RX, _AF_RX, _DMA_TX, _DMA_RX) \
+#define UART_DEF(_COM_, _ENABLE, _UART, _PORT, _PIN_TX, _AF_TX, _PIN_RX, _AF_RX, _DMA_INST, _DMA_TX, _DMA_RX) \
     {(INT8U)_COM_, _ENABLE, (INT8U)_AF_TX, (INT8U)_AF_RX, (void *)_UART, \
-     (INT32U)_PORT, (INT32U)_PIN_TX, (INT32U)_PIN_RX, (INT32U)_DMA_TX, (INT32U)_DMA_RX},
+     (INT32U)_PORT, (INT32U)_PIN_TX, (INT32U)_PIN_RX, (INT32U)_DMA_INST, (INT32U)_DMA_TX, (INT32U)_DMA_RX},
 #define END_UART_CFG
 
 static const UART_TBL_T s_uart_tbl[] = {

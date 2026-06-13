@@ -19,8 +19,9 @@ typedef struct {
     INT32U  port;           /* CRU port (CRU_PORT_A/B/C) */
     INT32U  pin_tx;         /* TX pin number */
     INT32U  pin_rx;         /* RX pin number */
-    INT32U  dma_tx;         /* DMA TX channel (0 = none) */
-    INT32U  dma_rx;         /* DMA RX channel (0 = none) */
+    INT32U  dma_inst;       /* DMA instance (0=DMA0, 1=DMA1, DMA_CH_NONE=none) */
+    INT32U  dma_tx;         /* DMA TX channel (DMA_CH_NONE = none) */
+    INT32U  dma_rx;         /* DMA RX channel (DMA_CH_NONE = none) */
 } UART_TBL_T;
 
 /* ====== Unified UART channel IDs (generated from .def) ====== */
