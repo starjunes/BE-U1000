@@ -1,0 +1,28 @@
+docs/BE-U1000_用户手册_中文.md
+  s_dabbd6100c2f2f::t_b8878a4a495ff5 316-389
+source/app/common/c/yx_app_tsk.c
+  s_dabbd6100c2f2f::t_e77b474aacb518 5,10,12,40-46,59-62,72-75
+  s_dabbd6100c2f2f::t_80ad90f1201a0f 66
+  h_0e58adccd67c5a 1-4,6-9,11,13-18,20-29,31,33-37,39,47-51,53-56,58,63-65,67-68,71,76-81,83-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "ab5c8a11273a85eb9a550647be17701b9df1a122",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_dabbd6100c2f2f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298bce82-a644-48c3-b9d1-1410b7abc0eb",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
