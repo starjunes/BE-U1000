@@ -18,6 +18,11 @@ static INT32U s_recv_total;
 static INT32U s_err_total;
 static INT8U s_stress_tmr;
 static INT8U s_check_tmr;
+static INT8U s_first_sent[10];  /* First 10 bytes sent */
+static INT8U s_first_recv[10];  /* First 10 bytes received */
+static INT8U s_sent_logged = 0;
+static INT8U s_recv_logged = 0;
+static INT8U s_printed = 0;
 
 /* ====== UART1 init ====== */
 static void _stress_uart_init(void)
@@ -25,7 +30,7 @@ static void _stress_uart_init(void)
     UART_CFG_T cfg;
     YX_MEMSET(&cfg, 0, sizeof(cfg));
     cfg.com     = UART_COM_1;
-    cfg.baud    = 115200;
+    cfg.baud    = 921600;
     cfg.databit = UART_DATABIT_8;
     cfg.stopbit = UART_STOPBIT_1;
     cfg.rx_len  = 64;     /* Match STRESS_BUF_LEN */
@@ -60,14 +65,24 @@ static void _stress_uart_init(void)
 }
 
 /* ====== Sender: pump bytes into UART1 TX ====== */
+/* Data pattern: printable ASCII '!' (0x21) to '~' (0x7E), 94 chars, cyclic */
 static void _stress_send(void *para)
 {
     (void)para;
     INT8U i;
 
     for (i = 0; i < STRESS_BUF_LEN; i++) {
-        s_send_buf[i] = s_seq + i;
+        s_send_buf[i] = 0x21 + ((s_seq + i) % 94);
     }
+
+    /* Log first send for comparison */
+    if (!s_sent_logged) {
+        for (i = 0; i < 10; i++) {
+            s_first_sent[i] = s_send_buf[i];
+        }
+        s_sent_logged = 1;
+    }
+
     s_seq++;
 
     if (BE_UART_WriteBlock(UART_COM_1, s_send_buf, STRESS_BUF_LEN)) {
@@ -75,6 +90,7 @@ static void _stress_send(void *para)
     } else {
         s_err_total++;
     }
+    OS_StartTmr(s_stress_tmr, _TICK, 1);
 }
 
 /* ====== Checker: read UART1 RX ====== */
@@ -91,16 +107,22 @@ static void _stress_check(void *para)
         if (ch < 0) break;
 
         INT8U received = (INT8U)ch;
-        INT8U expected = expected_seq + expected_offset;
+
+        /* Log first 10 received bytes */
+        if (!s_recv_logged && s_recv_total < 10) {
+            s_first_recv[s_recv_total] = received;
+            if (s_recv_total == 9) s_recv_logged = 1;
+        }
+
+        INT8U expected = 0x21 + ((expected_seq + expected_offset) % 94);
 
         if (received != expected) {
             s_err_total++;
             if (s_err_total <= 5) {
-                printf("[STRESS] ERR#%lu at byte %lu: got 0x%02X expected 0x%02X\r\n",
-                       s_err_total, s_recv_total, received, expected);
-            }
-            if (s_err_total == 6) {
-                printf("[STRESS] (suppressing further errors)\r\n");
+                printf("[STRESS] ERR#%lu at byte %lu: got '%c'(0x%02X) expected '%c'(0x%02X)\r\n",
+                       s_err_total, s_recv_total,
+                       (received >= 0x20 && received <= 0x7E) ? received : '.', received,
+                       (expected >= 0x20 && expected <= 0x7E) ? expected : '.', expected);
             }
         }
 
@@ -119,9 +141,22 @@ static void _stress_check(void *para)
     INT32U now = g_systicks;
     if (now - last_print >= 1000) {
         last_print = now;
-        printf("[STRESS] sent=%lu recv=%lu err=%lu byte=0x%02X LSR=0x%02lX\r\n",
-               s_sent_total, s_recv_total, s_err_total, s_recv_buf[0],
-               UART1->LSR);
+
+        /* Print first 10 sent vs first 10 received for comparison */
+        if (s_sent_logged && s_recv_logged && !s_printed) {
+            s_printed = 1;
+            printf("[STRESS] --- DATA COMPARE ---\r\n");
+            printf("[STRESS] SENT: ");
+            for (INT8U k = 0; k < 10; k++) printf("%02X ", s_first_sent[k]);
+            printf("\r\n");
+            printf("[STRESS] RECV: ");
+            for (INT8U k = 0; k < 10; k++) printf("%02X ", s_first_recv[k]);
+            printf("\r\n");
+            printf("[STRESS] -------------------\r\n");
+        }
+
+        printf("[STRESS] sent=%lu recv=%lu err=%lu LSR=0x%02lX\r\n",
+               s_sent_total, s_recv_total, s_err_total, UART1->LSR);
     }
 }
 
@@ -139,8 +174,8 @@ void YX_APP_STRESS_Init(void)
     s_stress_tmr = OS_CreateTmr(TSK_ID_APP, 0, _stress_send);
     s_check_tmr  = OS_CreateTmr(TSK_ID_APP, 0, _stress_check);
 
-    OS_StartTmr(s_stress_tmr, 50, 1);   /* Match 16:34: first send after 500ms */
-    OS_StartTmr(s_check_tmr, _SECOND, 1);
+    OS_StartTmr(s_stress_tmr, _SECOND, 1);   /* Match 16:34: first send after 500ms */
+    OS_StartTmr(s_check_tmr, _TICK, 1);
 
     printf("[STRESS] Timers started\r\n");
 }
