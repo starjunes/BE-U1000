@@ -1,0 +1,69 @@
+source/hal/driver/c/BE_dma_drv.c
+  s_f80240e2af889e::t_61b6de7cfc1b2d 70
+  s_f80240e2af889e::t_9619e17d575abe 114
+  s_f80240e2af889e::t_ea7907ce5754c0 93
+  s_f80240e2af889e::t_9bfa38cd8da0d9 105-109,111,115-116
+  s_f80240e2af889e::t_8b08ce01825b32 71,112,119
+source/hal/driver/c/BE_uart_drv.c
+  s_f80240e2af889e::t_9b9e67b266479c 257-258,278,283-284,289-301,303-309,312
+  s_f80240e2af889e::t_ac1ec5d33eaf85 146-148,150,156-166
+  s_f80240e2af889e::t_4abd7b1480718f 273-274,276-277,279-282
+  s_f80240e2af889e::t_16b32500cfa526 270
+  s_f80240e2af889e::t_de03e37cf3076a 98,103,105
+  s_f80240e2af889e::t_33772863c235c7 102,104,108-109
+  s_f80240e2af889e::t_26285104baadcf 285-288
+  s_f80240e2af889e::t_c437e14e392479 83,99-100
+  s_f80240e2af889e::t_d19ac409bd9cce 42
+  s_f80240e2af889e::t_94d15057c40e54 275
+  s_f80240e2af889e::t_2a396411ecae4a 430-431
+  s_f80240e2af889e::t_c54482e235b534 106-107
+  s_f80240e2af889e::t_abf37bd7e6e103 261,269
+  s_f80240e2af889e::t_9d4956c3cb3e18 87
+  s_f80240e2af889e::t_04f77492860356 272,310
+  s_f80240e2af889e::t_79a936184f41ad 260,271
+source/hal/driver/h/BE_uart_reg.def
+  s_f80240e2af889e::t_152ab284cc4bd7 16
+  s_f80240e2af889e::t_1efc66b5389f45 18-19
+source/hal/driver/h/BE_uart_reg.h
+  h_0e58adccd67c5a 19,21
+source/app/stub/yx_app_stress_test.c
+  s_f80240e2af889e::t_61ef633003ec8d 52-53,80,98,101-103,122-124,143
+  s_f80240e2af889e::t_a57b78b8ccaac7 85-86,92-97,105-106,109-114
+  s_f80240e2af889e::t_2d1d4d3f702942 99-100,104
+  s_f80240e2af889e::t_af6eab5402decf 8
+  s_f80240e2af889e::t_902b62609632d9 7,15,33-40,42-43,45-47,59,131
+  s_f80240e2af889e::t_080a2665b78f39 48-49
+  s_f80240e2af889e::t_1a364132551dd3 31
+  s_f80240e2af889e::t_d6f6725ea32753 57-58
+  s_f80240e2af889e::t_05eee65c1573f7 144
+  s_f80240e2af889e::t_1b2a5ced0a623a 50-51
+  s_f80240e2af889e::t_00d13a10fe4cdc 142
+  s_f80240e2af889e::t_9f90b4b3349b21 145
+  s_f80240e2af889e::t_187ee1fde0fb49 10
+  s_f80240e2af889e::t_7b105d4f8b9443 54-56
+source/hal/driver/c/BE_uart_reg.c
+  s_f80240e2af889e::t_9aecf8a6d76c4f 23-24
+source/hal/main/c/main.c
+  s_f80240e2af889e::t_c4123bb28b4c16 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "4234796b808e4667f4417bd19ebf7a152b667062",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
