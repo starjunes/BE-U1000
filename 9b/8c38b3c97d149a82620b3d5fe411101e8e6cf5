@@ -1,0 +1,32 @@
+source/app/stub/yx_app_stress_test.c
+  s_f80240e2af889e::t_2943bf22b0bb2b 144-145,149-154,156-159
+  h_0e58adccd67c5a 33,93,177-178
+  s_f80240e2af889e::t_cb135e2a00c02b 77-85
+  s_f80240e2af889e::t_78e0736010e27f 146-148,155
+  s_f80240e2af889e::t_fcb584e36abf2d 68,75
+  s_f80240e2af889e::t_ce0dab3a2574e3 25
+  s_f80240e2af889e::t_9c357cf834bcfa 21-24
+  s_f80240e2af889e::t_aad19f8c164c7e 117,122-125
+  s_f80240e2af889e::t_3d4e15dd1cd281 110-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "9b8c38b3c97d149a82620b3d5fe411101e8e6cf5",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
