@@ -13,12 +13,12 @@
 typedef struct {
     INT8U   com;            /* Logical port ID (UART_COM_E) */
     INT8U   enable;         /* 1 = enabled, 0 = disabled */
-    INT8U   tx_af;          /* TX pin alternate function */
-    INT8U   rx_af;          /* RX pin alternate function */
     void   *uart;           /* UART peripheral base (BSP_UART_INSTANCE etc.) */
     INT32U  port;           /* CRU port (CRU_PORT_A/B/C) */
     INT32U  pin_tx;         /* TX pin number */
+    INT8U   tx_af;          /* TX pin alternate function */
     INT32U  pin_rx;         /* RX pin number */
+    INT8U   rx_af;          /* RX pin alternate function */
     INT32U  dma_inst;       /* DMA instance (0=DMA0, 1=DMA1, DMA_CH_NONE=none) */
     INT32U  dma_tx;         /* DMA TX channel (DMA_CH_NONE = none) */
     INT32U  dma_rx;         /* DMA RX channel (DMA_CH_NONE = none) */

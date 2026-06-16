@@ -6,12 +6,11 @@
  */
 #include "hal_include.h"
 #include "clock_config.h"
-#include "bsp.h"
 
 int __io_putchar(int ch)
 {
-    while ((UART_GetLineStatus(BSP_UART_INSTANCE) & UART_LINE_STATUS_THRE) == 0UL);
-    UART_TransmitData8b(BSP_UART_INSTANCE, (uint8_t)ch);
+    while ((UART_GetLineStatus(UART0) & UART_LINE_STATUS_THRE) == 0UL);
+    UART_TransmitData8b(UART0, (uint8_t)ch);
     return ch;
 }
 
@@ -31,7 +30,6 @@ int main(void)
     OS_InitTimer();
     OS_InitQMsg();
 
-    /* Enable interrupts globally (mtime + UART interrupts start firing) */
     __enable_irq();
 
     printf("\r\n========================================\r\n");

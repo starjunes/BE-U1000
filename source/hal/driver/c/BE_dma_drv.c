@@ -67,6 +67,8 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
     DMA_Channels_TypeDef dma_ch = (DMA_Channels_TypeDef)ch->rx_ch;
 
     _dma_ensure_clic(ch->dma_inst);
+
+    /* SDK sequence: DeInit (no DisableChannel before it) */
     DMA_DeInit(dma, dma_ch);
 
     DMA_InitStruct_TypeDef init;
@@ -88,7 +90,7 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
     init.DstTransferWidth        = DMA_TR_WIDTH_8BITS;
     init.DstBurstLength          = DMA_BURST_LENGTH_1;
     init.DstLinkedListCtrl       = DISABLE;
-    init.DstHandshake            = DMA_HS_SOFTWARE;
+    init.DstHandshake            = DMA_HS_HARDWARE;
     init.DstHWHandshakePolarity  = DMA_HS_POLARITY_HIGH;
     init.DstHWHandshakeInterface = 0U;
 
@@ -100,12 +102,21 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
 
     DMA_Init(dma, dma_ch, &init);
 
-    DMA_EnableIT_IntBlock(dma, dma_ch);
-    DMA_ClearIT_IntBlock(dma, dma_ch);
-    DMA_ClearIT_IntTfr(dma, dma_ch);
-    DMA_ClearIT_IntErr(dma, dma_ch);
+    DMA_DisableIT(dma, dma_ch);
+    DMA_EnableIT(dma, dma_ch);
 
     DMA_Enable(dma);
+
+    DMA_EnableIT_IntBlock(dma, dma_ch);
+
+    /* Clear interrupts */
+    DMA_ClearIT_IntTfr(dma, dma_ch);
+    DMA_ClearIT_IntBlock(dma, dma_ch);
+    DMA_ClearIT_IntSrcTran(dma, dma_ch);
+    DMA_ClearIT_IntDstTran(dma, dma_ch);
+    DMA_ClearIT_IntErr(dma, dma_ch);
+
+    /* Enable channel (SDK does this in main, we do it here) */
     DMA_EnableChannel(dma, dma_ch);
 
     ch->last_rx_dst = (uint32_t)rx_buf;

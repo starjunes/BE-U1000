@@ -39,7 +39,7 @@ static UART_DEV_T s_uart[UART_COM_MAX];
 
 /* Forward declarations */
 static INT32U _uart_get_clic_irqn(INT8U com);
-static void   _uart_clk_enable(INT8U com);
+static void   _uart_clk_enable(const UART_TBL_T *p);
 
 /* ====== DMA callbacks ====== */
 
@@ -80,11 +80,11 @@ static void _uart_pins_config(const UART_TBL_T *p, INT8U on)
     }
 }
 
-static void _uart_hw_init(const UART_TBL_T *p)
+static void _uart_hw_init(const UART_TBL_T *p, BOOLEAN use_dma)
 {
     UART_TypeDef *uart = (UART_TypeDef *)p->uart;
 
-    _uart_clk_enable(p->com);
+    _uart_clk_enable(p);
 
     UART_DeInit(uart);
 
@@ -95,8 +95,18 @@ static void _uart_hw_init(const UART_TBL_T *p)
     init.StopBits   = UART_STOP_1BIT;
     init.Parity     = UART_PARITY_NONE;
     init.Transfer9b = UART_TRANSFER_9B_DISABLE;
-    init.CtrlFIFO   = DISABLE;
+    init.CtrlFIFO   = DISABLE;  // SDK example uses DISABLE even with DMA
+    init.TxFIFOThreshold = UART_TX_FIFO_EMPTY;
+    init.RxFIFOThreshold = UART_RX_FIFO_CHAR_1;
     UART_Init(uart, &init);
+
+    /* Manually configure FIFO and DMA mode after UART_Init */
+    if (use_dma) {
+        UART_EnableFIFO(uart);
+        UART_SetRxFIFOThresholdLevel(uart, UART_RX_FIFO_CHAR_1);
+        UART_SetTxFIFOThresholdLevel(uart, UART_TX_FIFO_EMPTY);
+        UART_DMA_SetMode(uart, UART_DMA_MODE1);
+    }
 }
 
 /** Enable UART interrupts + CLIC config for IT mode (not called in DMA mode) */
@@ -133,16 +143,27 @@ static INT32U _uart_get_clic_irqn(INT8U com)
     }
 }
 
-/** Enable UART + GPIO clocks for a given com */
-static void _uart_clk_enable(INT8U com)
+/** Enable UART + GPIO clocks for a given logical com.
+ *  GPIO clock is derived from the CRU port in the registration table. */
+static void _uart_clk_enable(const UART_TBL_T *p)
 {
-    switch (com) {
+    switch (p->com) {
     case 0:
         CRU_APB0_EnableClock(CRU_APB0_PERIPH_UART0);
-        CRU_APB0_EnableClock(CRU_APB0_PERIPH_GPIO0);
         break;
     case 1:
         CRU_APB0_EnableClock(CRU_APB0_PERIPH_UART1);
+        break;
+    default:
+        break;
+    }
+
+    /* GPIO clock: infer APB bus from port */
+    switch (p->port) {
+    case CRU_PORT_A:
+        CRU_APB0_EnableClock(CRU_APB0_PERIPH_GPIO0);
+        break;
+    case CRU_PORT_B:
         CRU_APB1_EnableClock(CRU_APB1_PERIPH_GPIO1);
         break;
     default:
@@ -233,38 +254,64 @@ BOOLEAN BE_UART_OpenUart(UART_CFG_T *cfg)
     /* Configure pins */
     _uart_pins_config(p, TRUE);
 
-    /* Init UART hardware (clock + UART_Init, no interrupts yet) */
-    _uart_hw_init(p);
+    /* Save config BEFORE any init (needed for rx_len/tx_len) */
+    YX_MEMCPY(&dev->cfg, sizeof(dev->cfg), cfg, sizeof(UART_CFG_T));
 
-    /* Branch: DMA mode or IT mode, driven by registration table */
-    if (p->dma_inst != DMA_INST_NONE
-        && (p->dma_rx != DMA_CH_NONE || p->dma_tx != DMA_CH_NONE)) {
-        /* ── DMA mode: configure DMA, UART interrupts stay off ── */
+    /* ── DMA channel shared config (BEFORE UART init to avoid missing handshakes) ── */
+    if (p->dma_rx != DMA_CH_NONE || p->dma_tx != DMA_CH_NONE) {
         YX_MEMSET(&dev->dma, 0, sizeof(dev->dma));
-        dev->dma.tx_ch       = (INT32U)p->dma_tx;
-        dev->dma.rx_ch       = (INT32U)p->dma_rx;
         dev->dma.dma_inst    = (INT8U)p->dma_inst;
-        dev->dma.tx_hs       = _uart_get_dma_tx_hs(com);
-        dev->dma.rx_hs       = _uart_get_dma_rx_hs(com);
         dev->dma.periph_addr = UART_DMA_GetRegAddr((UART_TypeDef *)p->uart);
         dev->dma.com         = com;
         dev->dma.tx_done_cb  = _uart_dma_tx_cb;
         dev->dma.rx_done_cb  = _uart_dma_rx_cb;
-
         BE_DMA_Register(com, &dev->dma);
-        if (p->dma_rx != DMA_CH_NONE) {
-            BE_DMA_InitRx(&dev->dma, dev->rx_buf, dev->cfg.rx_len);
-        }
-        if (p->dma_tx != DMA_CH_NONE) {
-            BE_DMA_InitTx(&dev->dma, dev->tx_buf);
-        }
-        /* No UART interrupts: DMA handles all data via hardware handshake */
-    } else {
-        /* ── IT mode: enable UART interrupts ── */
-        _uart_enable_it(p);
     }
 
-    YX_MEMCPY(&dev->cfg, sizeof(dev->cfg), cfg, sizeof(UART_CFG_T));
+    /* ── RX DMA: configure channel but don't enable yet ── */
+    if (p->dma_rx != DMA_CH_NONE) {
+        dev->dma.rx_ch = (INT32U)p->dma_rx;
+        dev->dma.rx_hs = _uart_get_dma_rx_hs(com);
+        BE_DMA_InitRx(&dev->dma, dev->rx_buf, dev->cfg.rx_len);
+    }
+
+    /* ── TX DMA: configure channel ── */
+    if (p->dma_tx != DMA_CH_NONE) {
+        dev->dma.tx_ch = (INT32U)p->dma_tx;
+        dev->dma.tx_hs = _uart_get_dma_tx_hs(com);
+        BE_DMA_InitTx(&dev->dma, dev->tx_buf);
+    }
+
+    /* Init UART hardware AFTER DMA config — enable FIFO if using DMA */
+    BOOLEAN use_dma = (p->dma_rx != DMA_CH_NONE || p->dma_tx != DMA_CH_NONE);
+    _uart_hw_init(p, use_dma);
+
+    /* ── CLIC: only if at least one path uses interrupts ── */
+    if (p->dma_rx == DMA_CH_NONE || p->dma_tx == DMA_CH_NONE) {
+        static INT8U s_clic_done = 0;
+        INT8U bit = (INT8U)(1 << com);
+        if (!(s_clic_done & bit)) {
+            s_clic_done |= bit;
+            CLIC_ConfigIRQ(_uart_get_clic_irqn(com),
+                           CLIC_INTATTR_MODE_MACHINE,
+                           1U, 1U,
+                           CLIC_INTATTR_SHV_VECTORED,
+                           CLIC_INTATTR_TRIG_TYPE_LEVEL,
+                           CLIC_INTATTR_TRIG_POL_P);
+            CLIC_EnableIRQ(_uart_get_clic_irqn(com));
+        }
+    }
+
+    /* ── Enable IT paths if not using DMA ── */
+    if (p->dma_rx == DMA_CH_NONE) {
+        UART_EnableIT((UART_TypeDef *)p->uart, UART_IT_RDA);
+    }
+    if (p->dma_tx == DMA_CH_NONE) {
+        UART_EnableIT((UART_TypeDef *)p->uart, UART_IT_THRE);
+    } else {
+        UART_DisableIT((UART_TypeDef *)p->uart, UART_IT_THRE);
+    }
+
     dev->status = _OPEN;
 
     return TRUE;
@@ -380,6 +427,8 @@ void BE_UARTx_TxIRQHandler(INT8U com)
 
     INT32S ch = YX_ReadLoopBuffer_INT(&dev->tx_ring);
     if (ch >= 0) {
+        /* Re-enable THRE IT (may have been disabled when buffer was empty) */
+        UART_EnableIT(uart, UART_IT_THRE);
         /* Wait for THR empty, then send */
         while (!(UART_GetLineStatus(uart) & UART_LINE_STATUS_THRE));
         UART_TransmitData8b(uart, (INT8U)ch);
