@@ -1,0 +1,48 @@
+source/hal/driver/test/BE_can_test.c
+  s_afea13fe2566d6::t_73d8f66d661f9d 1-675
+source/hal/driver/c/BE_can_reg.c
+  s_f80240e2af889e::t_bfefd5c2f36004 1-38
+source/hal/driver/h/BE_can_reg.def
+  s_f80240e2af889e::t_cdcffd43c3e455 1-14
+source/hal/driver/h/BE_can_reg.h
+  s_f80240e2af889e::t_206dea304bff7d 1-52
+source/hal/driver/test/BE_can_test_main.c
+  s_afea13fe2566d6::t_0959aa7b24db7f 1-146
+source/hal/driver/test/BE_can_test.h
+  s_afea13fe2566d6::t_94252bdf674498 1-52
+source/hal/driver/h/BE_can_drv.h
+  s_f80240e2af889e::t_481ae461640230 1-141,144-145,147-155
+  s_afea13fe2566d6::t_36756aeac2ac6c 142-143,146
+source/hal/driver/c/BE_can_drv.c
+  s_afea13fe2566d6::t_7eca7af66dc908 786-798
+  s_afea13fe2566d6::t_bc235f79da83c8 711-759
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "b24813fdd9a858ef5290cc9ffa1ed7cbfcd45a03",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_afea13fe2566d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a992bfcc-a153-420e-b455-c338ed34b347",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    },
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
