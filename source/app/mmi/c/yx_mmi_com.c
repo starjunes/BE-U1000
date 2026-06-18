@@ -32,6 +32,8 @@
 #define SIZE_RECV            512
 #define SIZE_HDL             30
 #define UART_COM_MMI         UART_COM_1
+#define GSM_RX_BUF_SIZE      512        /* MMI RX buffer size */
+#define GSM_TX_BUF_SIZE      1024       /* MMI TX buffer size */
 
 
 /*

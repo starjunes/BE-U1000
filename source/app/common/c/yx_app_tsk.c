@@ -13,7 +13,7 @@
 
 /* Test modules */
 extern void YX_APP_STRESS_Init(void);
-extern void YX_APP_MMI_TEST_Init(void);
+extern void YX_MMI_TestInit(void);
 
 /*
 ********************************************************************************
@@ -94,7 +94,7 @@ void YX_APP_InitTsk(void)
 #endif
 
 #if 1  /* MMI send test (enable) */
-    YX_APP_MMI_TEST_Init();
+    YX_MMI_TestInit();
 #endif
 }
 

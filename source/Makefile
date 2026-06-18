@@ -13,7 +13,9 @@ SRC_DIR += $(CURDIR)/hal/kernal/c
 SRC_DIR += $(CURDIR)/hal/toolbox/c
 SRC_DIR += $(CURDIR)/hal/driver/c
 SRC_DIR += $(CURDIR)/dal/c
-# SRC_DIR += $(CURDIR)/app/mmi/c  # Excluded: MMI needs ARM platform dependencies
+# MMI: Compile minimal set for YX_MMI_DirSend test
+CSRC += $(CURDIR)/app/mmi/c/yx_mmi_com.c
+CSRC += $(CURDIR)/app/mmi/c/yx_mmi_send.c
 SRC_DIR += $(CURDIR)   # syscalls.c
 
 # APP layer RISC-V stubs (exclude ARM originals in app/common/c)
@@ -37,6 +39,7 @@ INC_DIR += $(CURDIR)/hal/debug/h
 INC_DIR += $(CURDIR)/hal/kernal/h
 INC_DIR += $(CURDIR)/hal/toolbox/h
 INC_DIR += $(CURDIR)/hal/driver/h
+INC_DIR += $(CURDIR)/dal/h
 INC_DIR += $(CURDIR)/app/include
 INC_DIR += $(CURDIR)/app/common/h
 INC_DIR += $(CURDIR)/app/mmi/h
