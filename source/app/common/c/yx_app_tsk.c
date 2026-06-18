@@ -2,14 +2,19 @@
 **
 ** Filename:     yx_app_tsk.c
 ** Copyright:    
-** Description:  ��ģ����Ҫʵ��APP���������
+** Description:  该模块主要实现APP层任务管理
 **
 -------------------------------------------------------------------------------
 **             Revision history
 **-----------------------------------------------------------------------------
-**| 2014/03/09 | Ҷ���� |  �����ļ�
+**| 2014/03/09 | 叶德焰 |  创建文件
 *******************************************************************************/
 #include "hal_include.h"
+
+/* Test modules */
+extern void YX_APP_STRESS_Init(void);
+extern void YX_APP_MMI_TEST_Init(void);
+
 /*
 ********************************************************************************
 * define config parameters
@@ -37,13 +42,13 @@ static INT8U s_apptmr;
 */
 
 /*******************************************************************
-** ������:     Hdl_MSG_APP_OVERTIME
-** ��������:   ��ʱ����ʱ����
-** ����:       [in] tskid:������
-**              [in] msgid:��Ϣ���
-**              [in] para1:����1
-**              [in] para2:����2
-** ����:       ��
+** 函数名:     Hdl_MSG_APP_OVERTIME
+** 函数描述:   定时器超时处理
+** 参数:       [in] tskid:任务编号
+**              [in] msgid:消息编号
+**              [in] para1:参数1
+**              [in] para2:参数2
+** 返回:       无
 ********************************************************************/
 void Hdl_MSG_APP_OVERTIME(INT16U tskid, INT16U msgid, INT32U para1, INT32U para2)
 {
@@ -56,10 +61,10 @@ void YX_APP_UpdateRTC(INT32U newTime)
 }
 
 /*****************************************************************************
-**  ������:  AppTest
-**  ��������: ���Թ���
-**  ����:    ��
-**  ����:    ��
+**  函数名:  AppTest
+**  函数描述: 测试功能
+**  参数:    无
+**  返回:    无
 *****************************************************************************/
 static void AppTest(void* para)
 {
@@ -69,10 +74,10 @@ static void AppTest(void* para)
 
 
 /*******************************************************************
-** ������:     YX_APP_InitTsk
-** ��������:   HAL�����ʼ��
-** ����:       ��
-** ����:       ��
+** 函数名:     YX_APP_InitTsk
+** 函数描述:   HAL任务初始化
+** 参数:       无
+** 返回:       无
 ********************************************************************/
 void YX_APP_InitTsk(void)
 {
@@ -82,5 +87,14 @@ void YX_APP_InitTsk(void)
 
     s_apptmr = OS_CreateTmr(TSK_ID_APP, 0, AppTest);
     OS_StartTmr(s_apptmr, _SECOND, 1);
+
+    /* Initialize test modules */
+#if 0  /* UART DMA loopback test (disable for now) */
+    YX_APP_STRESS_Init();
+#endif
+
+#if 1  /* MMI send test (enable) */
+    YX_APP_MMI_TEST_Init();
+#endif
 }
 

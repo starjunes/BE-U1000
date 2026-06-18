@@ -16,13 +16,18 @@
                 "${workspaceFolder}/source/hal/driver/c",
                 "${workspaceFolder}/source/dal/c",
                 "${workspaceFolder}/source/app/c",
+                "${workspaceFolder}/source/app/include",
+                "${workspaceFolder}/source/app/common/h",
+                "${workspaceFolder}/source/app/mmi/h",
                 "${workspaceFolder}/Drivers/BASIS/Core/Include",
                 "${workspaceFolder}/Drivers/BASIS/Device/BMCU/Include",
                 "${workspaceFolder}/Drivers/HAL/Inc",
                 "${workspaceFolder}/BSP/EVU_BA_2_5",
                 "${workspaceFolder}/BSP/Components/serial",
                 "${workspaceFolder}/BSP/Components/led",
-                "${workspaceFolder}/BSP/Components/button"
+                "${workspaceFolder}/BSP/Components/button",
+                "${workspaceFolder}/Tools/toolchain/riscv32-none-elf/newlib-nano/riscv32-none-elf/include",
+                "${workspaceFolder}/Tools/toolchain/riscv32-none-elf/lib/gcc/riscv32-none-elf/15.2.0/include"
             ],
             "defines": [
                 "BE_U1000",
@@ -36,8 +41,13 @@
                 "CORE_NUM=\"CORE_0\""
             ],
             "compilerPath": "${workspaceFolder}/Tools/toolchain/riscv32-none-elf/bin/riscv32-none-elf-gcc.exe",
+            "compilerArgs": [
+                "-march=rv32imac_zicsr_zifencei",
+                "-mabi=ilp32",
+                "--sysroot=${workspaceFolder}/Tools/toolchain/riscv32-none-elf"
+            ],
             "cStandard": "c11",
-            "intelliSenseMode": "linux-gcc-riscv32"
+            "intelliSenseMode": "gcc-riscv32"
         }
     ],
     "version": 4

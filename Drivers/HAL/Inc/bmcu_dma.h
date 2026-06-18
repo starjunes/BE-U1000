@@ -119,8 +119,17 @@ typedef enum {
     DMA_CH4,        /*!< Channel 4 */
     DMA_CH5,        /*!< Channel 5 */
     DMA_CH6,        /*!< Channel 6 */
-    DMA_CH7         /*!< Channel 7 */
+    DMA_CH7,        /*!< Channel 7 */
+    DMA_CH_NONE = 0xFFU
 } DMA_Channels_TypeDef;
+
+/** @brief DMA instance */
+typedef enum {
+    DMA_INST0 = 0,      /*!< DMA instance 0 */
+    DMA_INST1,          /*!< DMA instance 1 */
+    DMA_INST_NONE = 0xFF /*!< Sentinel: no DMA instance */
+} DMA_Instance_TypeDef;
+
 
 /** @brief DMA channel priority */
 typedef enum {

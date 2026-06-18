@@ -8,7 +8,29 @@
       "Bash(pdftotext -layout -f 1 -l 100 \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/rm_pages.txt\")",
       "Read(//tmp/**)",
       "Bash(pdftotext -layout -f 68 -l 75 \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/pinmux.txt\")",
-      "Bash(pdftotext -layout \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/rm_full.txt\")"
+      "Bash(pdftotext -layout \"/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/docs/BE-U1000 RM v.1.1.0.pdf\" \"/tmp/rm_full.txt\")",
+      "Bash(where rg *)",
+      "Bash(pacman -Ql mingw-w64-ucrt-x86_64-ripgrep)",
+      "PowerShell(Get-Command rg -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; $env:PATH -split ';' | Where-Object { $_ -match 'ripgrep|rg' })",
+      "Bash(pacman -S mingw-w64-ucrt-x86_64-ripgrep --noconfirm)",
+      "PowerShell(& \"C:\\\\msys64\\\\ucrt64.exe\" -c 'pacman -S mingw-w64-ucrt-x86_64-ripgrep --noconfirm' 2>&1)",
+      "Bash(/c/msys64/ucrt64.exe -c 'pacman -S mingw-w64-ucrt-x86_64-ripgrep --noconfirm')",
+      "PowerShell($env:MSYSTEM = 'UCRT64'; & 'C:\\\\msys64\\\\usr\\\\bin\\\\bash' -lc 'pacman -S mingw-w64-ucrt-x86_64-ripgrep --noconfirm')",
+      "PowerShell(if \\(-not \\(Test-Path \"d:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\.vscode\"\\)\\) { New-Item -ItemType Directory -Path \"d:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\.vscode\" -Force }; $settings = @{ \"todo-tree.ripgrep\" = \"C:/msys64/ucrt64/bin/rg.exe\" }; if \\(Test-Path \"d:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\.vscode\\\\settings.json\"\\) { $existing = Get-Content \".vscode/settings.json\" -Raw | ConvertFrom-Json; $existing | Add-Member -Name \"todo-tree.ripgrep\" -Value \"C:/msys64/ucrt64/bin/rg.exe\" -MemberType NoteProperty -Force; $existing | ConvertTo-Json -Depth 10 | Set-Content \".vscode/settings.json\" -Encoding utf8 } else { $settings | ConvertTo-Json -Depth 10 | Set-Content \"d:\\\\workspace\\\\Russia\\\\mcu-sdk-windows_2.2.0_20260402\\\\.vscode\\\\settings.json\" -Encoding utf8 }; Write-Host \"Done\")",
+      "PowerShell(C:\\\\msys64\\\\ucrt64\\\\bin\\\\rg.exe --version 2>&1)",
+      "PowerShell(Get-Process code -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Path | ForEach-Object { Split-Path -Parent $_ } | Select-Object -First 1)",
+      "PowerShell($appRoot = \"E:\\\\Program Files\\\\Microsoft VS Code\\\\resources\\\\app\"; Test-Path \"$appRoot\\\\node_modules\\\\@vscode\\\\ripgrep\"; Test-Path \"$appRoot\\\\node_modules.asar.unpacked\\\\@vscode\\\\ripgrep\"; Get-ChildItem \"$appRoot\\\\node_modules\\\\@vscode\" -Directory -ErrorAction SilentlyContinue | Select-Object Name)",
+      "PowerShell($destDir = \"E:\\\\Program Files\\\\Microsoft VS Code\\\\resources\\\\app\\\\node_modules\\\\vscode-ripgrep\\\\bin\"; try { New-Item -ItemType Directory -Path $destDir -Force -ErrorAction Stop; Copy-Item \"C:\\\\msys64\\\\ucrt64\\\\bin\\\\rg.exe\" \"$destDir\\\\rg.exe\" -Force -ErrorAction Stop; Write-Host \"OK - copied rg.exe to $destDir\" } catch { Write-Host \"Permission denied - trying with elevation...\"; Start-Process powershell -Verb RunAs -ArgumentList \"-NoProfile -Command `\"New-Item -ItemType Directory -Path '$destDir' -Force; Copy-Item 'C:\\\\msys64\\\\ucrt64\\\\bin\\\\rg.exe' '$destDir\\\\rg.exe' -Force; Write-Host 'Done'`\"\" -Wait })",
+      "Bash(make)",
+      "Bash(grep -n \"INT8U\\\\|INT32U\\\\|void.*uart\\\\|//\" /d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/source/hal/driver/h/BE_uart_reg.h)",
+      "Bash(pdftotext \"docs/BE-U1000 RM v.1.1.0.pdf\" -)",
+      "Bash(make flash *)",
+      "Bash(iconv -f GBK -t UTF-8)",
+      "Bash(iconv -f GBK -t UTF-8 \"d:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/source/app/mmi/h/yx_mmi_com.h\")",
+      "Bash(python3 gbk2utf8.py source/app/mmi)",
+      "Bash(PYTHONIOENCODING=utf-8 python3 gbk2utf8.py source/app/mmi)",
+      "Bash(git checkout *)",
+      "Bash(PYTHONIOENCODING=utf-8 python3 gbk2utf8.py source)"
     ]
   }
 }

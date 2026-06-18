@@ -28,9 +28,10 @@
 typedef struct {
     INT8U       status;         /* _OPEN | _SENDING */
     UART_CFG_T  cfg;            /* Last opened config */
-    LOOP_BUF_T  rx_ring;        /* RX ring buffer */
+    LOOP_BUF_T  rx_ring;        /* RX ring buffer (app reads) */
     LOOP_BUF_T  tx_ring;        /* TX ring buffer */
-    INT8U      *rx_buf;         /* RX ring buffer memory */
+    INT8U      *rx_buf;         /* DMA RX dest buffer (fixed, Auto-Reload) */
+    INT8U      *rx_ring_buf;    /* RX ring buffer memory (separate, larger) */
     INT8U      *tx_buf;         /* TX ring buffer memory */
     BE_DMA_CHN_T dma;           /* DMA channel pair (0 = IT path) */
 } UART_DEV_T;
@@ -63,8 +64,9 @@ static void _uart_dma_rx_cb(INT8U com)
     UART_DEV_T *dev = &s_uart[com];
     if (!(dev->status & _OPEN)) return;
 
-    /* Sync DMA position to ring buffer */
-    BE_DMA_RxSync(&dev->dma, dev->rx_buf, dev->cfg.rx_len, &dev->rx_ring);
+    /* Block Complete: copy rx_buf (DMA) → rx_ring_buf (ring buffer) */
+    YX_WriteBlockLoopBuffer(&dev->rx_ring, dev->rx_buf,
+                            (INT16U)dev->cfg.rx_len);
 }
 
 /* ====== Helpers ====== */
@@ -232,15 +234,21 @@ BOOLEAN BE_UART_OpenUart(UART_CFG_T *cfg)
         BE_UART_CloseUart(com);
     }
 
-    /* Allocate ring buffers */
+    /* Allocate DMA RX buffer (fixed, Auto-Reload target) */
     if (!dev->rx_buf || dev->cfg.rx_len != cfg->rx_len) {
-        if (dev->rx_buf) YX_DYM_Free(dev->rx_buf);
+        if (dev->rx_buf) { YX_DYM_Free(dev->rx_buf); dev->rx_buf = 0; }
     }
     if (!dev->rx_buf) {
         dev->rx_buf = YX_DYM_Alloc(cfg->rx_len);
         if (!dev->rx_buf) return FALSE;
     }
-    YX_InitLoopBuffer(&dev->rx_ring, dev->rx_buf, cfg->rx_len);
+
+    /* Allocate ring buffer (separate, larger than DMA buffer) */
+    if (!dev->rx_ring_buf) {
+        dev->rx_ring_buf = YX_DYM_Alloc(cfg->rx_len * 8);  /* 8x DMA size */
+        if (!dev->rx_ring_buf) return FALSE;
+    }
+    YX_InitLoopBuffer(&dev->rx_ring, dev->rx_ring_buf, cfg->rx_len * 8);
 
     if (!dev->tx_buf || dev->cfg.tx_len != cfg->tx_len) {
         if (dev->tx_buf) YX_DYM_Free(dev->tx_buf);
@@ -330,8 +338,9 @@ BOOLEAN BE_UART_CloseUart(INT8U com)
         UART_DeInit((UART_TypeDef *)p->uart);
     }
 
-    if (dev->rx_buf) { YX_DYM_Free(dev->rx_buf); dev->rx_buf = 0; }
-    if (dev->tx_buf) { YX_DYM_Free(dev->tx_buf); dev->tx_buf = 0; }
+    if (dev->rx_buf)      { YX_DYM_Free(dev->rx_buf); dev->rx_buf = 0; }
+    if (dev->rx_ring_buf) { YX_DYM_Free(dev->rx_ring_buf); dev->rx_ring_buf = 0; }
+    if (dev->tx_buf)      { YX_DYM_Free(dev->tx_buf); dev->tx_buf = 0; }
 
     YX_MEMSET(dev, 0, sizeof(*dev));
     return TRUE;
@@ -343,10 +352,7 @@ INT32S BE_UART_ReadChar(INT8U com)
     UART_DEV_T *dev = &s_uart[com];
     if (!(dev->status & _OPEN)) return -1;
 
-    /* Lazy sync: update ring buffer from DMA RX position before reading */
-    if (dev->dma.rx_ch) {
-        BE_DMA_RxSync(&dev->dma, dev->rx_buf, dev->cfg.rx_len, &dev->rx_ring);
-    }
+    /* DMA callback copies data; ring buffer already has available bytes */
     return YX_ReadLoopBuffer(&dev->rx_ring);
 }
 
@@ -400,11 +406,17 @@ INT32U BE_UART_GetRecvBytes(INT8U com)
     UART_DEV_T *dev = &s_uart[com];
     if (!(dev->status & _OPEN)) return 0;
 
-    /* Lazy sync: update ring buffer from DMA RX position before reading */
-    if (dev->dma.rx_ch) {
-        BE_DMA_RxSync(&dev->dma, dev->rx_buf, dev->cfg.rx_len, &dev->rx_ring);
-    }
+    /* DMA callback copies data; ring buffer already has available bytes */
     return YX_UsedOfLoopBuffer(&dev->rx_ring);
+}
+
+INT32U BE_UART_LeftOfSendbuf(INT8U com)
+{
+    if (com >= UART_COM_MAX) return 0;
+    UART_DEV_T *dev = &s_uart[com];
+    if (!(dev->status & _OPEN)) return 0;
+
+    return YX_LeftOfLoopBuffer(&dev->tx_ring);
 }
 
 UART_CFG_T *BE_UART_GetLastCfg(INT8U com)

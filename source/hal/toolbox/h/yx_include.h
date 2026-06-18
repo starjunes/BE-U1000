@@ -13,5 +13,6 @@
 #include "yx_list.h"
 #include "yx_stream.h"
 #include "yx_loopbuf.h"
+#include "yx_config.h"
 
 #endif /* YX_INCLUDE_H */

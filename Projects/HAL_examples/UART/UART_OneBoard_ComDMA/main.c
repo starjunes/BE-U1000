@@ -277,6 +277,11 @@ void Init(void)
     /* Enable DMA channel */
     DMA_EnableChannel(DMA0, DMA_CH2);
 
+    /* DEBUG: Check CTL1 after EnableChannel */
+    printf("SDK: DMA CH2 CTL1=0x%08lX (expected 0x%08lX)\r\n",
+           DMA0->CH[DMA_CH2].CTL1,
+           (uint32_t)UART_BUFFER_LENGTH << DMA_CH_CTL1_BLOCK_TS_Pos);
+
     /* Enable interrupts globally */
     __enable_irq();
 }

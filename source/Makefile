@@ -7,15 +7,23 @@ SRC_AUTOSEARCH = 0
 
 # Project source directories
 SRC_DIR += $(CURDIR)/hal/main/c
+CSRC_EXCLUDE += $(CURDIR)/hal/main/c/test_main.c
 SRC_DIR += $(CURDIR)/hal/debug/c
 SRC_DIR += $(CURDIR)/hal/kernal/c
 SRC_DIR += $(CURDIR)/hal/toolbox/c
 SRC_DIR += $(CURDIR)/hal/driver/c
 SRC_DIR += $(CURDIR)/dal/c
-SRC_DIR += $(CURDIR)/app/c
+# SRC_DIR += $(CURDIR)/app/mmi/c  # Excluded: MMI needs ARM platform dependencies
 SRC_DIR += $(CURDIR)   # syscalls.c
 
-# Exclude ARM-specific files (will be replaced by BE-U1000 versions)
+# APP layer RISC-V stubs (exclude ARM originals in app/common/c)
+CSRC += $(CURDIR)/app/common/c/yx_app_tsk.c
+
+# UART DMA loopback stress test
+CSRC += $(CURDIR)/app/stub/yx_app_stress_test.c
+
+# MMI send test
+CSRC += $(CURDIR)/app/stub/yx_app_mmi_test.c
 
 # Additional HAL drivers not in bsp.mk
 CSRC += $(SDK_DIR)/Drivers/HAL/Src/bmcu_dma.c
@@ -29,7 +37,9 @@ INC_DIR += $(CURDIR)/hal/debug/h
 INC_DIR += $(CURDIR)/hal/kernal/h
 INC_DIR += $(CURDIR)/hal/toolbox/h
 INC_DIR += $(CURDIR)/hal/driver/h
-
+INC_DIR += $(CURDIR)/app/include
+INC_DIR += $(CURDIR)/app/common/h
+INC_DIR += $(CURDIR)/app/mmi/h
 # Rebuild INCLUDES with updated INC_DIR
 INCLUDES := $(addprefix -I,$(INC_DIR))
 

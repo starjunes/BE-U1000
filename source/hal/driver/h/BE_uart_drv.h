@@ -54,6 +54,7 @@ INT32S  BE_UART_ReadChar(INT8U com);
 BOOLEAN BE_UART_WriteChar(INT8U com, INT8U data);
 BOOLEAN BE_UART_WriteBlock(INT8U com, INT8U *sptr, INT16U slen);
 INT32U  BE_UART_GetRecvBytes(INT8U com);
+INT32U  BE_UART_LeftOfSendbuf(INT8U com);
 UART_CFG_T *BE_UART_GetLastCfg(INT8U com);
 
 /* Interrupt service routines (called from ISRs) */
