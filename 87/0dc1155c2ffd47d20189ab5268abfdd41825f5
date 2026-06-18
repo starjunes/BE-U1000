@@ -1,0 +1,57 @@
+source/hal/driver/h/hal_rtc_drv.h
+  s_f80240e2af889e::t_359817bfe83b81 1-7
+source/app/common/c/yx_app_tsk.c
+  s_f80240e2af889e::t_ce60d4f8fdf502 16
+  s_f80240e2af889e::t_9ae7cdd04c921d 97
+source/dal/h/dal_gpio_cfg.h
+  s_f80240e2af889e::t_c8ca30082db72f 1-10
+source/hal/kernal/h/os_tsk_cfg.reg
+  s_f80240e2af889e::t_f9a3c8ed6bb863 32
+  s_f80240e2af889e::t_1d9b071a0246d5 31
+source/dal/h/dal_gsen_drv.h
+  s_f80240e2af889e::t_56b10984904701 1-7
+source/dal/h/dal_pp_drv.h
+  s_f80240e2af889e::t_fb4cda6222c793 5
+  s_f80240e2af889e::t_eb6dd721886a21 1-4,6-18
+source/app/stub/yx_app_mmi_test.c
+  s_f80240e2af889e::t_15d019e751e55d 3,7-9,18,29-30,32,35,47,49,52,54-55,62
+  s_f80240e2af889e::t_82a41fdc16021d 25,33,40,45,60
+source/app/stub/yx_app_stress_test.c
+  s_dabbd6100c2f2f::t_8fc0aab85c2bf9 3-6,13,17-35,40-42,52,60-61,64,70-72,75,83,86,91-130,141-142,145-148,151-153,155-158,162,168-169,171,178,181-192,199-200,204-210,215,218-219
+source/app/mmi/c/yx_mmi_com.c
+  s_f80240e2af889e::t_7f1ae96af9b095 35-36
+source/Makefile
+  s_f80240e2af889e::t_d0d895610ad2d0 42
+  s_f80240e2af889e::t_d021222f5ef971 16-18
+source/dal/h/dal_input_drv.h
+  s_f80240e2af889e::t_272a5416b09ae1 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "870dc1155c2ffd47d20189ab5268abfdd41825f5",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_dabbd6100c2f2f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "298bce82-a644-48c3-b9d1-1410b7abc0eb",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    },
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
