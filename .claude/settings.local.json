@@ -30,7 +30,14 @@
       "Bash(python3 gbk2utf8.py source/app/mmi)",
       "Bash(PYTHONIOENCODING=utf-8 python3 gbk2utf8.py source/app/mmi)",
       "Bash(git checkout *)",
-      "Bash(PYTHONIOENCODING=utf-8 python3 gbk2utf8.py source)"
+      "Bash(PYTHONIOENCODING=utf-8 python3 gbk2utf8.py source)",
+      "Bash(go version *)",
+      "Bash(gcc --version)",
+      "Bash(dotnet --version2)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet run *)",
+      "Bash(taskkill /f /im mmi_host.exe)",
+      "Bash(taskkill /f /im dotnet.exe)"
     ]
   }
 }
