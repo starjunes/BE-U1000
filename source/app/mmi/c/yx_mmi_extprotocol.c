@@ -1002,10 +1002,63 @@ static void HdlMsg_DN_PE_ACK_CLIENT_EXT_DOWN(INT16U cmd, INT8U *data, INT16U dat
 }
 
 
+/*******************************************************************
+** 函数名:     HdlMsg_DN_PE_CMD_1f01
+** 函数描述:   压测协议处理
+********************************************************************/
+static void HdlMsg_DN_PE_CMD_1f01(INT16U cmd, INT8U *data, INT16U datalen)
+{
+    INT32U pak_num;
+    INT16U len;
+    STREAM_T rstrm;
+    STREAM_T *wstrm;
+    INT32U cur_tick = 0;
+
+    (void)cmd;
+    YX_InitStrm(&rstrm, data, datalen);
+    pak_num = YX_ReadLONG_Strm(&rstrm);
+    len     = YX_ReadHWORD_Strm(&rstrm);
+
+    /* Bounds check */
+    if (len > (INT16U)(datalen - 6)) { len = (INT16U)(datalen - 6); }
+
+    temp_1f01_cnt++;
+
+    OS_GetSysTick(&cur_tick);
+    if ((cur_tick - temp_1f01_print_tick) >= 5000) {
+        INT32U delta_cnt = temp_1f01_cnt - temp_1f01_last_cnt;
+        INT32U delta_time = cur_tick - temp_1f01_print_tick;
+        INT32U pps = (delta_time > 0) ? (delta_cnt * 1000 / delta_time) : 0;
+        INT32U bytes_per_pkt = datalen + 9;
+        INT32U kbps = (delta_time > 0) ? (INT32U)((INT64U)pps * bytes_per_pkt * 8 / 1000) : 0;
+        printf_com("<STRESS TEST> Total:%u +%u/%ums pps=%u %u.%u kb/s\r\n",
+               (unsigned int)temp_1f01_cnt, (unsigned int)delta_cnt, (unsigned int)delta_time,
+               (unsigned int)pps, (unsigned int)(kbps / 10), (unsigned int)(kbps % 10));
+        temp_1f01_last_cnt = temp_1f01_cnt;
+        temp_1f01_print_tick = cur_tick;
+    }
+
+    wstrm = YX_STREAM_GetBufferStream();
+    YX_WriteLONG_Strm(wstrm, temp_1f01_cnt);
+    YX_WriteBYTE_Strm(wstrm, 0x01);
+    YX_MMI_DirSend(0x1f01, YX_GetStrmStartPtr(wstrm), YX_GetStrmLen(wstrm));
+
+    wstrm = YX_STREAM_GetBufferStream();
+    YX_WriteLONG_Strm(wstrm, temp_1f01_cnt);
+    YX_WriteHWORD_Strm(wstrm, len);
+    YX_ReadDATA_Strm(&rstrm, YX_GetStrmPtr(wstrm), len);
+    YX_MMI_DirSend(0x1f02, YX_GetStrmStartPtr(wstrm), len + 6);
+}
+static void HdlMsg_DN_PE_CMD_1f02(INT16U cmd, INT8U *data, INT16U datalen) { (void)cmd; (void)data; (void)datalen; }
+static void HdlMsg_DN_PE_CMD_1f03(INT16U cmd, INT8U *data, INT16U datalen) { (void)cmd; (void)data; (void)datalen; }
+
 static FUNCENTRY_MMI_T s_functionentry[] = {
     {DN_PE_CMD_COM_TRANSPARANT,         HdlMsg_DN_PE_CMD_COM_TRANSPARANT},
-    {DN_PE_ACK_CLIENT_EXT_UP,           HdlMsg_DN_PE_ACK_CLIENT_EXT_UP},  
-    {DN_PE_CMD_CLIENT_EXT_DOWN,         HdlMsg_DN_PE_ACK_CLIENT_EXT_DOWN},  
+    {DN_PE_ACK_CLIENT_EXT_UP,           HdlMsg_DN_PE_ACK_CLIENT_EXT_UP},
+    {DN_PE_CMD_CLIENT_EXT_DOWN,         HdlMsg_DN_PE_ACK_CLIENT_EXT_DOWN},
+    {0x1f01,                            HdlMsg_DN_PE_CMD_1f01},
+    {0x1f02,                            HdlMsg_DN_PE_CMD_1f02},
+    {0x1f03,                            HdlMsg_DN_PE_CMD_1f03},
 };
 
 static INT8U s_funnum = sizeof(s_functionentry) / sizeof(s_functionentry[0]);

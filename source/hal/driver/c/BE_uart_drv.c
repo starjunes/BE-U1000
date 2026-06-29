@@ -82,28 +82,33 @@ static void _uart_pins_config(const UART_TBL_T *p, INT8U on)
     }
 }
 
-static void _uart_hw_init(const UART_TBL_T *p, BOOLEAN use_dma)
+static void _uart_hw_init(const UART_TBL_T *p, BOOLEAN use_dma, INT32U baud)
 {
     UART_TypeDef *uart = (UART_TypeDef *)p->uart;
 
+    /* Enable UART clock */
     _uart_clk_enable(p);
 
+    /* Reset UART to default state */
     UART_DeInit(uart);
 
+    /* Configure UART parameters */
     UART_InitStruct_TypeDef init;
     UART_StructInit(&init);
-    init.BaudRate   = 115200UL;
+    init.BaudRate   = baud;
     init.DataWidth  = UART_DATAWIDTH_8B;
     init.StopBits   = UART_STOP_1BIT;
     init.Parity     = UART_PARITY_NONE;
     init.Transfer9b = UART_TRANSFER_9B_DISABLE;
-    init.CtrlFIFO   = DISABLE;  // SDK example uses DISABLE even with DMA
+    init.CtrlFIFO   = DISABLE;
     init.TxFIFOThreshold = UART_TX_FIFO_EMPTY;
     init.RxFIFOThreshold = UART_RX_FIFO_CHAR_1;
     UART_Init(uart, &init);
 
-    /* Manually configure FIFO and DMA mode after UART_Init */
+    /* Configure DMA mode after UART_Init */
     if (use_dma) {
+        /* Disable ELCOLR: LSR cleared on RBR read (required for DMA RX) */
+        WRITE_REG(uart->IER, 0x0UL);
         UART_EnableFIFO(uart);
         UART_SetRxFIFOThresholdLevel(uart, UART_RX_FIFO_CHAR_1);
         UART_SetTxFIFOThresholdLevel(uart, UART_TX_FIFO_EMPTY);
@@ -292,10 +297,10 @@ BOOLEAN BE_UART_OpenUart(UART_CFG_T *cfg)
 
     /* Init UART hardware AFTER DMA config — enable FIFO if using DMA */
     BOOLEAN use_dma = (p->dma_rx != DMA_CH_NONE || p->dma_tx != DMA_CH_NONE);
-    _uart_hw_init(p, use_dma);
+    _uart_hw_init(p, use_dma, cfg->baud);
 
-    /* ── CLIC: only if at least one path uses interrupts ── */
-    if (p->dma_rx == DMA_CH_NONE || p->dma_tx == DMA_CH_NONE) {
+    /* ── CLIC: always configure (DMA RX needs char timeout, IT paths need data IRQ) ── */
+    {
         static INT8U s_clic_done = 0;
         INT8U bit = (INT8U)(1 << com);
         if (!(s_clic_done & bit)) {
@@ -310,10 +315,8 @@ BOOLEAN BE_UART_OpenUart(UART_CFG_T *cfg)
         }
     }
 
-    /* ── Enable IT paths if not using DMA ── */
-    if (p->dma_rx == DMA_CH_NONE) {
-        UART_EnableIT((UART_TypeDef *)p->uart, UART_IT_RDA);
-    }
+    /* ── Enable RX IT (DMA mode needs it for char timeout flush) ── */
+    UART_EnableIT((UART_TypeDef *)p->uart, UART_IT_RDA);
     if (p->dma_tx == DMA_CH_NONE) {
         UART_EnableIT((UART_TypeDef *)p->uart, UART_IT_THRE);
     } else {
@@ -482,6 +485,12 @@ static void _uart_isr(INT8U com)
     case UART_IIR_IID_CHAR_TIMEOUT:
         if (!dev->dma.rx_ch) {
             BE_UARTx_RxIRQHandler(com);
+        } else {
+            /* DMA RX mode: read RBR to clear IRQ, put in ring buffer */
+            while (uart->LSR & UART_LSR_DR) {
+                INT8U ch = (INT8U)(uart->RBR & 0xFF);
+                YX_WriteLoopBuffer(&dev->rx_ring, ch);
+            }
         }
         break;
     case UART_IIR_IID_THR_EMPTY:

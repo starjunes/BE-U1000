@@ -14,5 +14,7 @@
 #include "yx_stream.h"
 #include "yx_loopbuf.h"
 #include "yx_config.h"
+#include "yx_version.h"
+#include "yx_app_global.h"
 
 #endif /* YX_INCLUDE_H */

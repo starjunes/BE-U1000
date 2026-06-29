@@ -15,7 +15,7 @@ BEGIN_UART_CFG
     /* DMA: DMA0, TX=CH0(HS8), RX=CH2(HS9) */
     UART_DEF(UART_COM_0, 1, (void *)UART0, CRU_PORT_A, CRU_PIN_6, 1, CRU_PIN_7, 1, DMA_INST0, DMA_CH0, DMA_CH_NONE)
 
-    /* Loopback: TX=DMA0 CH4(HS10), RX=DMA0 CH3(HS11, Auto-Reload) */
+    /* MMI: TX=DMA0 CH4(HS10), RX=interrupt (DMA RX needs hw ref manual) */
     UART_DEF(UART_COM_1, 1, (void *)UART1, CRU_PORT_A, CRU_PIN_10, 2, CRU_PIN_11, 2, DMA_INST0, DMA_CH4, DMA_CH3)
 END_UART_CFG
 

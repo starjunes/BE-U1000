@@ -14,6 +14,7 @@
 /* Test modules */
 extern void YX_APP_STRESS_Init(void);
 extern void YX_MMI_TestInit(void);
+extern void YX_APP_CAN_TestInit(void);
 
 /*
 ********************************************************************************
@@ -89,12 +90,16 @@ void YX_APP_InitTsk(void)
     OS_StartTmr(s_apptmr, _SECOND, 1);
 
     /* Initialize test modules */
-#if 0  /* UART DMA loopback test (disable for now) */
+#if 0  /* UART DMA loopback test (enable) */
     YX_APP_STRESS_Init();
 #endif
 
 #if 1  /* MMI send test (enable) */
     YX_MMI_TestInit();
+#endif
+
+#if 0  /* CAN driver test */
+    YX_APP_CAN_TestInit();
 #endif
 }
 

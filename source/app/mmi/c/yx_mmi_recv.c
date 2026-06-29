@@ -194,8 +194,8 @@ static BOOLEAN HandleFrame(void)
 *****************************************************************************/
 void RecvHandle(INT8U rdata)
 {
-    if (((s_rcb.rlen == 0) && (rdata == RECV_HEAD0)) || 
-        ((s_rcb.rlen == 1) && (rdata == RECV_HEAD1)) || 
+    if (((s_rcb.rlen == 0) && (rdata == RECV_HEAD0)) ||
+        ((s_rcb.rlen == 1) && (rdata == RECV_HEAD1)) ||
         (s_rcb.rlen >= 2)) {
     	s_rcb.rbuf[s_rcb.rlen++] = rdata;
 		while (s_rcb.rlen >= 9) {
@@ -208,7 +208,7 @@ void RecvHandle(INT8U rdata)
     	} else {
             s_rcb.rlen = 0;
     	}
-    } 
+    }
 }
 
 /*******************************************************************
@@ -221,14 +221,14 @@ static void ScanTmrProc(void *pdata)
 {
     INT8U ch;
     INT16S recv;
-    
+
     OS_StartTmr(s_scantmr, PERIOD_SCAN);
 
     for (;;) {
         if ((recv = YX_MMI_ReadByte()) == -1) {
             break;
         }
-        
+
         ch = recv;
         ClearWatchdog();
         RecvHandle(ch);

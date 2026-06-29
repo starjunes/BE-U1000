@@ -28,7 +28,7 @@ typedef enum {
     DL_RESULT_MAX
 } DL_RESULT_E;
 
-#define DL_PACKET_SIZE       512       /* 一次请求固件的数据包长度 */
+#define DL_PACKET_SIZE       320       /* 一次请求固件的数据包长度 */
 
 #if (DL_PACKET_SIZE < 320 || DL_PACKET_SIZE > MMI_SIZE_HDL - 128)
 #error "固件下载数据包长度配置出错"
