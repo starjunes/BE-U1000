@@ -1,0 +1,38 @@
+source/hal/toolbox/h/yx_include.h
+  s_f80240e2af889e::t_c45d60a9a45694 17-18
+source/app/common/c/yx_app_tsk.c
+  s_f80240e2af889e::t_66e75cdf15afea 17,93,100-103
+source/app/mmi/c/yx_mmi_com.c
+  s_f80240e2af889e::t_3b742fa4c0a25d 35-36
+source/app/mmi/c/yx_mmi_extprotocol.c
+  s_f80240e2af889e::t_a7e17cd9085d6c 1005-1054,1057-1061
+source/app/mmi/c/yx_mmi_recv.c
+  s_f80240e2af889e::t_566f4a0ebcce87 197-198,211,224,231
+source/app/mmi/h/yx_mmi_recv.h
+  s_f80240e2af889e::t_a72eae78f5500b 24
+source/hal/driver/c/BE_uart_drv.c
+  s_f80240e2af889e::t_8fe02fe689e260 85,89,92,95,98,103,108,110-111,300,302-303,318-319,488-493
+source/hal/driver/h/BE_uart_reg.def
+  s_f80240e2af889e::t_0a1fabbe95c985 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "fb4ccc4ef4ee44a5e40b23fc081bea1d092a6053",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
