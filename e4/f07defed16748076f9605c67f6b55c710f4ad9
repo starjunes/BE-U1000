@@ -1,0 +1,78 @@
+source/hal/driver/c/BE_dma_drv.c
+  h_0e58adccd67c5a 77,88,114,121
+docs/BE_can_completion_report.md
+  s_afea13fe2566d6::t_645a04246ef47f 1-319
+source/hal/driver/test/Makefile.example
+  s_afea13fe2566d6::t_914d29ea2bc87d 1-65
+source/app/stub/yx_app_can_test_stub.c
+  s_afea13fe2566d6::t_b923d9f7f99695 1-15
+source/app/stub/yx_app_mmi_test.c
+  s_f80240e2af889e::t_8cda955c565263 24
+  s_f80240e2af889e::t_4dd89196ee4bcf 49,79
+  h_0e58adccd67c5a 10
+  s_f80240e2af889e::t_2ca601c53696fc 69
+  s_f80240e2af889e::t_c4e1016a013213 21-23
+  s_f80240e2af889e::t_c8536916fafc93 25-27,46-48
+  s_f80240e2af889e::t_4d2aa5ab9041f2 50-52
+  s_f80240e2af889e::t_3346f8c2cc2f4c 70-71
+  s_f80240e2af889e::t_cca10591d2e28e 78
+  s_f80240e2af889e::t_5d8d81656d429c 80-81
+  s_f80240e2af889e::t_b95eb709fd0a78 12,14-20,28-45,59,65,74-76,87-88
+source/hal/driver/test/BE_can_test.c
+  s_afea13fe2566d6::t_98ccd01443ad05 16
+source/Makefile
+  s_afea13fe2566d6::t_cd07d026d538c3 16
+  s_afea13fe2566d6::t_27b303e17d3a28 15
+  s_f80240e2af889e::t_9da81e4bf0cd57 18,21-22,34-43,56
+source/hal/driver/h/BE_can_reg.h
+  s_afea13fe2566d6::t_d0b8dfd1834a84 17,37-43
+source/hal/driver/test/QUICKSTART.md
+  s_afea13fe2566d6::t_db78b191ef5645 1-384
+Projects/HAL_examples/CANFD/CANFD_OneBoard_Communication_Polling/Makefile
+  h_0e58adccd67c5a 12-16
+source/hal/driver/test/README.md
+  s_afea13fe2566d6::t_aa73d7269e3872 1-256
+.claude/settings.local.json
+  s_f80240e2af889e::t_90876c78d84088 40-61
+source/app/mmi/c/yx_mmi_com.c
+  s_f80240e2af889e::t_0fc756ffffa0c6 35-36
+source/app/mmi/c/yx_mmi_extprotocol.c
+  s_f80240e2af889e::t_b88d2e201ef4e7 1046-1047,1053
+source/app/mmi/c/yx_mmi_recv.c
+  s_f80240e2af889e::t_f0eb7335f557a9 30,201-208,244
+source/app/mmi/h/yx_mmi_recv.h
+  s_f80240e2af889e::t_fddf4189f6ccfc 24
+source/hal/driver/c/BE_can_drv.c
+  s_afea13fe2566d6::t_bdcd5dd33ee03c 92-93,100,244,247,251,253,266,272-274,276,281,284,289-292,294-304,306-307,344,346-349,367-368,399-400,403,410,413-414,425-427,430-431,433-434,438-440,444-445,447-448,459,470-473,479-480,486-489,528-529,548-551,578-581,601,662,697,730,768-769,788-790
+source/hal/kernal/h/os_tsk_cfg.reg
+  s_afea13fe2566d6::t_a505d209e4c033 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "e4f07defed16748076f9605c67f6b55c710f4ad9",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_afea13fe2566d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a992bfcc-a153-420e-b455-c338ed34b347",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    },
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "glm-5.2"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
