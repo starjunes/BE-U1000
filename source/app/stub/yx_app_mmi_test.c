@@ -19,6 +19,7 @@ INT8U s_an_status = 0;
 INT32U temp_1f01_cnt = 0;
 INT32U temp_1f01_print_tick = 0;
 INT32U temp_1f01_last_cnt = 0;
+INT32U temp_1f01_lost = 0;                /* 累计丢包数 */
 INT8U s_wakeup_mpu = 0;
 
 /* GPS status - defined in yx_mmi_extprotocol.h */

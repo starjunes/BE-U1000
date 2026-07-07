@@ -26,7 +26,7 @@
 #define MAX_REG              55
 #define PE_TYPE_DEF          PE_TYPE_YXMMI
 
-#define PERIOD_SCAN          _TICK, 1
+#define PERIOD_SCAN          _HIGHTICK, 1
 /* 注: PERTICK=1ms，扫描周期 1ms，理论 1000 次/秒 */
 
 /* 消息头 */

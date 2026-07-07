@@ -32,8 +32,8 @@
 #define SIZE_RECV            512
 #define SIZE_HDL             30
 #define UART_COM_MMI         UART_COM_1
-#define GSM_RX_BUF_SIZE      1024        /* MMI RX buffer size */
-#define GSM_TX_BUF_SIZE      1024        /* MMI TX buffer size (压测响应包可达 400+ 字节) */
+#define GSM_RX_BUF_SIZE      256        /* MMI RX buffer size */
+#define GSM_TX_BUF_SIZE      256        /* MMI TX buffer size (压测响应包可达 400+ 字节) */
 
 
 /*

@@ -1008,16 +1008,14 @@ static void HdlMsg_DN_PE_ACK_CLIENT_EXT_DOWN(INT16U cmd, INT8U *data, INT16U dat
 ********************************************************************/
 static void HdlMsg_DN_PE_CMD_1f01(INT16U cmd, INT8U *data, INT16U datalen)
 {
-    INT32U pak_num;
     INT16U len;
     STREAM_T rstrm;
-    STREAM_T *wstrm;
     INT32U cur_tick = 0;
 
     (void)cmd;
     YX_InitStrm(&rstrm, data, datalen);
-    pak_num = YX_ReadLONG_Strm(&rstrm);
-    len     = YX_ReadHWORD_Strm(&rstrm);
+    (void)YX_ReadLONG_Strm(&rstrm);   /* pak_num, 丢包检测在上位机做 */
+    len = YX_ReadHWORD_Strm(&rstrm);
 
     /* Bounds check */
     if (len > (INT16U)(datalen - 6)) { len = (INT16U)(datalen - 6); }
@@ -1031,17 +1029,31 @@ static void HdlMsg_DN_PE_CMD_1f01(INT16U cmd, INT8U *data, INT16U datalen)
         INT32U pps = (delta_time > 0) ? (delta_cnt * 1000 / delta_time) : 0;
         INT32U bytes_per_pkt = datalen + 9;
         INT32U kbps = (delta_time > 0) ? (INT32U)((INT64U)pps * bytes_per_pkt * 8 / 1000) : 0;
-        printf_com("<STRESS TEST> Total:%u +%u/%ums pps=%u %u.%u kb/s\r\n",
+        printf("<STRESS> cnt=%u +%u/%ums pps=%u %u.%uk\r\n",
                (unsigned int)temp_1f01_cnt, (unsigned int)delta_cnt, (unsigned int)delta_time,
                (unsigned int)pps, (unsigned int)(kbps / 10), (unsigned int)(kbps % 10));
         temp_1f01_last_cnt = temp_1f01_cnt;
         temp_1f01_print_tick = cur_tick;
     }
 
-    wstrm = YX_STREAM_GetBufferStream();
-    YX_WriteLONG_Strm(wstrm, temp_1f01_cnt);
-    YX_WriteBYTE_Strm(wstrm, 0x01);
-    YX_MMI_DirSend(0x1f01, YX_GetStrmStartPtr(wstrm), YX_GetStrmLen(wstrm));
+    /* 快速响应：静态缓冲区 + 直接 UART 写，绕过 YX_DYM_Alloc */
+    {
+        /* 帧格式: 55 EA [校验] [类型] [版本] [cmd_h] [cmd_l] [len_h] [len_l] [data...] */
+        /* 数据=counter(4) + 0x01(1) = 5 字节，总长=2+1+1+1+2+2+5=14 */
+        static INT8U rsp[14];
+        rsp[0] = 0x55; rsp[1] = 0xEA;
+        rsp[3] = 0x0E;               /* PE_TYPE_YXMMI */
+        rsp[4] = 0x03;               /* COM_VER_MMI */
+        rsp[5] = 0x1F; rsp[6] = 0x01;  /* 0x1F01 */
+        rsp[7] = 0; rsp[8] = 5;         /* 数据长 5 */
+        rsp[9]  = (INT8U)(temp_1f01_cnt >> 24);
+        rsp[10] = (INT8U)(temp_1f01_cnt >> 16);
+        rsp[11] = (INT8U)(temp_1f01_cnt >> 8);
+        rsp[12] = (INT8U)temp_1f01_cnt;
+        rsp[13] = 0x01;
+        rsp[2]  = YX_ChkSum_XOR(&rsp[5], 9);  /* XOR(cmd+datalen+counter+0x01) */
+        BE_UART_WriteBlock(UART_COM_1, rsp, 14);
+    }
 
     /* 0x1F02 回显数据响应 - 长包时上位机解析困难，按需启用 */
 #if 0
@@ -1053,7 +1065,34 @@ static void HdlMsg_DN_PE_CMD_1f01(INT16U cmd, INT8U *data, INT16U datalen)
 #endif
 }
 static void HdlMsg_DN_PE_CMD_1f02(INT16U cmd, INT8U *data, INT16U datalen) { (void)cmd; (void)data; (void)datalen; }
-static void HdlMsg_DN_PE_CMD_1f03(INT16U cmd, INT8U *data, INT16U datalen) { (void)cmd; (void)data; (void)datalen; }
+static void HdlMsg_DN_PE_CMD_1f03(INT16U cmd, INT8U *data, INT16U datalen)
+{
+    STREAM_T rstrm;
+    STREAM_T *wstrm;
+    INT8U cmd_type;
+
+    (void)cmd;
+    if (datalen < 1) return;
+
+    YX_InitStrm(&rstrm, data, datalen);
+    cmd_type = YX_ReadBYTE_Strm(&rstrm);
+
+    if (cmd_type == 0x01) {
+        /* 重置计数器 */
+        printf_com("<STRESS TEST> RESET: was %u, now 0\r\n", (unsigned int)temp_1f01_cnt);
+        temp_1f01_cnt = 0;
+        temp_1f01_last_cnt = 0;
+        temp_1f01_print_tick = 0;
+        temp_1f01_lost = 0;
+    } else {
+        /* 查询计数器 */
+        printf_com("<STRESS TEST> QUERY: Total=%u\r\n", (unsigned int)temp_1f01_cnt);
+    }
+
+    wstrm = YX_STREAM_GetBufferStream();
+    YX_WriteLONG_Strm(wstrm, temp_1f01_cnt);
+    YX_MMI_DirSend(0x1f03, YX_GetStrmStartPtr(wstrm), YX_GetStrmLen(wstrm));
+}
 
 static FUNCENTRY_MMI_T s_functionentry[] = {
     {DN_PE_CMD_COM_TRANSPARANT,         HdlMsg_DN_PE_CMD_COM_TRANSPARANT},
