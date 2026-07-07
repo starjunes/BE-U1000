@@ -1,0 +1,32 @@
+source/app/include/yx_app_global.h
+  s_f80240e2af889e::t_a85d611df521ae 10-14
+source/app/mmi/c/yx_mmi_com.c
+  s_f80240e2af889e::t_478def247fc5d6 35-36
+source/app/mmi/c/yx_mmi_extprotocol.c
+  s_f80240e2af889e::t_6fcc6e301ecabf 1017-1018,1032,1039-1056,1068-1095
+source/app/mmi/c/yx_mmi_recv.c
+  s_f80240e2af889e::t_3439997e85ca40 29
+source/app/stub/yx_app_mmi_test.c
+  s_f80240e2af889e::t_9cc78a6d4c6a79 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "61be405cc977271a93b027c0009eb8cc9e6cf91d",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "unknown"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
