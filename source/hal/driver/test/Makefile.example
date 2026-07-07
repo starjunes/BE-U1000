@@ -1,0 +1,65 @@
+# BE-U1000 CAN 驱动测试 Makefile 示例
+# 此文件仅供参考，实际编译需要根据项目结构调整
+
+# 工具链配置
+CROSS_COMPILE = riscv64-unknown-elf-
+CC = $(CROSS_COMPILE)gcc
+LD = $(CROSS_COMPILE)ld
+OBJCOPY = $(CROSS_COMPILE)objcopy
+SIZE = $(CROSS_COMPILE)size
+
+# 项目路径
+SDK_ROOT = ../../../..
+HAL_DIR = $(SDK_ROOT)/Drivers/HAL
+BSP_DIR = $(SDK_ROOT)/BSP
+
+# 编译选项
+CFLAGS = -march=rv32imc -mabi=ilp32 -mcmodel=medany
+CFLAGS += -O2 -g -Wall
+CFLAGS += -ffunction-sections -fdata-sections
+
+# 包含路径
+INCLUDES = -I$(SDK_ROOT)/source/hal/driver/h
+INCLUDES += -I$(SDK_ROOT)/source/hal/driver/test
+INCLUDES += -I$(SDK_ROOT)/source/hal/BElib/h
+INCLUDES += -I$(HAL_DIR)/Inc
+INCLUDES += -I$(BSP_DIR)/Inc
+INCLUDES += -I$(SDK_ROOT)/CMSIS/Core/Include
+
+# 源文件
+SRCS = BE_can_test_main.c
+SRCS += BE_can_test.c
+SRCS += ../c/BE_can_drv.c
+SRCS += ../c/BE_can_reg.c
+
+# 目标文件
+OBJS = $(SRCS:.c=.o)
+
+# 目标
+TARGET = can_test
+
+.PHONY: all clean
+
+all: $(TARGET).elf $(TARGET).bin
+
+$(TARGET).elf: $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ -T linker.ld
+	$(SIZE) $@
+
+$(TARGET).bin: $(TARGET).elf
+	$(OBJCOPY) -O binary $< $@
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET).elf $(TARGET).bin $(TARGET).map
+
+# 烧录（需要根据实际工具调整）
+flash: $(TARGET).bin
+	@echo "请使用您的烧录工具烧录 $(TARGET).bin"
+
+# 调试
+debug: $(TARGET).elf
+	@echo "启动 GDB 调试..."
+	riscv64-unknown-elf-gdb $(TARGET).elf

@@ -13,7 +13,6 @@
 #include "BE_can_drv.h"
 #include "bmcu_canfd.h"
 #include "bmcu_cru.h"
-#include "bmcu_gpio.h"
 /* IRQ functions provided by os_bsp.h */
 
 /*
@@ -90,15 +89,15 @@ static CanSendCallback s_cb_send = NULL;
 * 内部函数声明
 ********************************************************************************
 */
-static void _gpio_init(INT8U com);
+static void _pinmux_init(INT8U com);
+static void _can_clk_enable(INT8U com);
 static BOOLEAN _hw_init(INT8U com, CAN_CFG_T *cfg);
 static CANFD_OpMode_TypeDef _mode_map(INT8U mode);
 static INT8U _dlc2bytes(CANFD_DLC_TypeDef dlc);
 static CANFD_DLC_TypeDef _bytes2dlc(INT8U bytes);
 static BOOLEAN _is_diag(INT8U com, INT32U id);
 static BOOLEAN _send_ok(INT8U com, INT32U id);
-static INT8U _txbuf_free(INT8U com);
-static BOOLEAN _hw_send(INT8U com, INT8U tx_buf, CAN_DATA_T *data);
+static BOOLEAN _hw_send(INT8U com, CAN_DATA_T *data);
 static void _rx_isr(INT8U com);
 static void _tx_isr(INT8U com);
 static void _err_isr(INT8U com);
@@ -242,32 +241,16 @@ static BOOLEAN _send_ok(INT8U com, INT32U id)
 }
 
 /*****************************************************************************
-** TX Buffer 管理
+** 硬件发送（BE-U1000: CANFD_Transmit 自动分配 TX Buffer）
 *****************************************************************************/
 
-static INT8U _txbuf_free(INT8U com)
-{
-    const CAN_REG_T *reg = BE_CAN_GetRegInfo(com);
-    INT8U i;
-    if (!reg) return CANFD_TX_NO_BUFFER;
-    for (i = 0; i < 8; i++) {
-        if (CANFD_GetTxStatus(reg->can_base, (1UL << i)) == CANFD_TX_STATUS_OK)
-            return i;
-    }
-    return CANFD_TX_NO_BUFFER;
-}
-
-/*****************************************************************************
-** 硬件发送
-*****************************************************************************/
-
-static BOOLEAN _hw_send(INT8U com, INT8U tx_buf, CAN_DATA_T *data)
+static BOOLEAN _hw_send(INT8U com, CAN_DATA_T *data)
 {
     const CAN_REG_T *reg = BE_CAN_GetRegInfo(com);
     CANFD_TxMsg_TypeDef msg;
-    INT8U i;
+    INT8U i, buf;
 
-    if (!reg || tx_buf >= 8) return FALSE;
+    if (!reg) return FALSE;
 
     msg.IDE = (data->idtype) ? CANFD_IDE_EXT : CANFD_IDE_STD;
     if (msg.IDE == CANFD_IDE_STD)
@@ -280,42 +263,48 @@ static BOOLEAN _hw_send(INT8U com, INT8U tx_buf, CAN_DATA_T *data)
     msg.EDL = (data->encanfd) ? CANFD_EDL_CANFD : CANFD_EDL_CAN;
     msg.BRS = (data->brs) ? CANFD_BRS_ENABLE : CANFD_BRS_DISABLE;
     msg.EFC = CANFD_EFC_DISABLE;
-    msg.MM  = tx_buf;
+    msg.MM  = 0;
 
     if (data->dlc > 64) return FALSE;
     for (i = 0; i < data->dlc; i++)
         msg.Data[i] = data->data[i];
 
-    CANFD_Transmit(reg->can_base, (1UL << tx_buf), &msg);
-    s_can[com].tx_busy |= (1UL << tx_buf);
+    /* CANFD_Transmit auto-allocates a TX buffer, returns its index (0-31) or 0xFF */
+    buf = CANFD_Transmit(reg->can_base, &msg);
+    if (buf == CANFD_TX_NO_BUFFER) return FALSE;
 
+    s_can[com].tx_busy |= (1UL << buf);
     return TRUE;
 }
 
 /*****************************************************************************
-** GPIO 初始化
+** 引脚复用配置（BE-U1000: CRU 集中式引脚复用）
 *****************************************************************************/
 
-static void _gpio_init(INT8U com)
+static void _pinmux_init(INT8U com)
 {
     const CAN_REG_T *reg = BE_CAN_GetRegInfo(com);
     if (!reg) return;
 
-    GPIO_InitTypeDef gpio;
+    /* BE-U1000 引脚复用由 CRU 集中管理，不需要 GPIO_Init */
+    CRU_SetPinAF(reg->tx_port, reg->tx_pin, reg->tx_af);
+    CRU_SetPinAF(reg->rx_port, reg->rx_pin, reg->rx_af);
+}
 
-    gpio.Pin       = (1UL << reg->tx_pin);
-    gpio.Mode      = GPIO_MODE_AF_PP;
-    gpio.Pull      = GPIO_PULLUP;
-    gpio.Speed     = GPIO_SPEED_FREQ_HIGH;
-    gpio.Alternate = reg->tx_af;
-    HAL_GPIO_Init((GPIO_TypeDef *)reg->tx_port, &gpio);
+/*****************************************************************************
+** CAN 时钟使能
+*****************************************************************************/
 
-    gpio.Pin       = (1UL << reg->rx_pin);
-    gpio.Mode      = GPIO_MODE_AF_INPUT;
-    gpio.Pull      = GPIO_PULLUP;
-    gpio.Speed     = GPIO_SPEED_FREQ_HIGH;
-    gpio.Alternate = reg->rx_af;
-    HAL_GPIO_Init((GPIO_TypeDef *)reg->rx_port, &gpio);
+static void _can_clk_enable(INT8U com)
+{
+    (void)com;
+    /* CAN 控制器时钟: CANx2CLK = 100MHz (PLL/2), CANCLK = 50MHz */
+    CRU_SetCANx2CLKPrescaler(CRU_CLK_DIV_2);
+    CRU_CANx2CLKPrescaler_Enable();
+    CRU_SetCANx2CLKSource(CRU_CLK_SRC_PLL);
+
+    /* 使能 CAN 控制器 APB 时钟 */
+    CRU_APB0_EnableClock(CRU_APB0_PERIPH_CANFD0);
 }
 
 /*****************************************************************************
@@ -352,11 +341,12 @@ static BOOLEAN _hw_init(INT8U com, CAN_CFG_T *cfg)
     init.ABR           = cfg->en_abr ? ENABLE : DISABLE;
 
     CANFD_Init(reg->can_base, &init);
-    CANFD_SetOpMode(reg->can_base, CANFD_OPMODE_NORMAL);
+    CANFD_RequestMode(reg->can_base, CANFD_OPMODE_NORMAL);
 
-    CANFD_ITConfig(reg->can_base,
-        CANFD_IT_RXOK  | CANFD_IT_TXOK |
-        CANFD_IT_ERROR | CANFD_IT_BSOFF, ENABLE);
+    CANFD_EnableIT(reg->can_base, CANFD_IT_RXOK);
+    CANFD_EnableIT(reg->can_base, CANFD_IT_TXOK);
+    CANFD_EnableIT(reg->can_base, CANFD_IT_ERROR);
+    CANFD_EnableIT(reg->can_base, CANFD_IT_BSOFF);
 
     return TRUE;
 }
@@ -374,8 +364,8 @@ static void _rx_isr(INT8U com)
 
     if (!reg) return;
 
-    while (CANFD_GetRxFIFOFillLevel(reg->can_base, CANFD_RX_FIFO0) > 0) {
-        CANFD_ReadRxFIFO(reg->can_base, CANFD_RX_FIFO0, &rx);
+    while (CANFD_RX_FIFO_GetFillLevel(reg->can_base, CANFD_RX_FIFO0) > 0) {
+        CANFD_Receive(reg->can_base, CANFD_RX_FIFO0, &rx);
 
         memset(&d, 0, sizeof(d));
         d.id      = (rx.IDE == CANFD_IDE_STD) ? rx.StdId : rx.ExtId;
@@ -406,23 +396,22 @@ static void _tx_isr(INT8U com)
 
     if (!reg) return;
 
-    for (i = 0; i < 8; i++) {
+    /* Clear completion status for all busy buffers */
+    for (i = 0; i < 32; i++) {
         uint32_t mask = (1UL << i);
         if ((s_can[com].tx_busy & mask) &&
-            (CANFD_GetTxStatus(reg->can_base, mask) == CANFD_TX_STATUS_OK)) {
+            (CANFD_TransmitStatus(reg->can_base, i) == CANFD_TX_STATUS_OK)) {
             s_can[com].tx_busy &= ~mask;
         }
     }
 
     s_can[com].status &= ~CAN_STATUS_SENDING;
 
+    /* Push next frame from send queue */
     CAN_DATA_T d;
     if (_q_get_isr(&s_can[com].send_q, &d)) {
-        INT8U buf = _txbuf_free(com);
-        if (buf != CANFD_TX_NO_BUFFER) {
-            if (_hw_send(com, buf, &d))
-                s_can[com].status |= CAN_STATUS_SENDING;
-        }
+        if (_hw_send(com, &d))
+            s_can[com].status |= CAN_STATUS_SENDING;
     }
 }
 
@@ -433,26 +422,30 @@ static void _tx_isr(INT8U com)
 static void _err_isr(INT8U com)
 {
     const CAN_REG_T *reg = BE_CAN_GetRegInfo(com);
+    CANFD_TypeDef *base;
+    uint32_t isr_val;
+
     if (!reg) return;
 
-    CANFD_TypeDef *base = reg->can_base;
+    base    = reg->can_base;
+    isr_val = base->ISR;
 
-    if (CANFD_GetITStatus(base, CANFD_IT_BSOFF)) {
-        CANFD_ClearITPendingBit(base, CANFD_IT_BSOFF);
+    if (isr_val & (1UL << CANFD_IT_BSOFF)) {
+        CANFD_ClearIT(base, CANFD_IT_BSOFF);
         s_can[com].status |= CAN_STATUS_BUSOFF;
     }
 
-    if (CANFD_GetITStatus(base, CANFD_IT_ERROR)) {
-        CANFD_ClearITPendingBit(base, CANFD_IT_ERROR);
-        if (CANFD_GetFlag(base, CANFD_FLAG_ERRWRN))
+    if (isr_val & (1UL << CANFD_IT_ERROR)) {
+        CANFD_ClearIT(base, CANFD_IT_ERROR);
+        if (CANFD_IsActiveFlag(base, CANFD_FLAG_ERRWRN))
             s_can[com].status |= CAN_STATUS_PASSIVE;
     }
 
-    if (CANFD_GetITStatus(base, CANFD_IT_ARBLOST))
-        CANFD_ClearITPendingBit(base, CANFD_IT_ARBLOST);
+    if (isr_val & (1UL << CANFD_IT_ARBLOST))
+        CANFD_ClearIT(base, CANFD_IT_ARBLOST);
 
-    if (CANFD_GetITStatus(base, CANFD_IT_RXFOFLW))
-        CANFD_ClearITPendingBit(base, CANFD_IT_RXFOFLW);
+    if (isr_val & (1UL << CANFD_IT_RXFOFLW))
+        CANFD_ClearIT(base, CANFD_IT_RXFOFLW);
 }
 
 /*****************************************************************************
@@ -463,6 +456,7 @@ void __attribute__((interrupt)) CAN_IRQHandler(void)
 {
     INT8U i;
     static INT8U last_com = 0;
+    uint32_t isr_val;
 
     for (i = 0; i < CAN_COM_MAX; i++) {
         INT8U com = (last_com + i) % CAN_COM_MAX;
@@ -473,24 +467,26 @@ void __attribute__((interrupt)) CAN_IRQHandler(void)
         const CAN_REG_T *reg = BE_CAN_GetRegInfo(com);
         if (!reg) continue;
 
-        if (CANFD_GetITStatus(reg->can_base, CANFD_IT_RXOK)) {
-            CANFD_ClearITPendingBit(reg->can_base, CANFD_IT_RXOK);
+        isr_val = reg->can_base->ISR;
+
+        if (isr_val & (1UL << CANFD_IT_RXOK)) {
+            CANFD_ClearIT(reg->can_base, CANFD_IT_RXOK);
             _rx_isr(com);
             last_com = com;
             return;
         }
 
-        if (CANFD_GetITStatus(reg->can_base, CANFD_IT_TXOK)) {
-            CANFD_ClearITPendingBit(reg->can_base, CANFD_IT_TXOK);
+        if (isr_val & (1UL << CANFD_IT_TXOK)) {
+            CANFD_ClearIT(reg->can_base, CANFD_IT_TXOK);
             _tx_isr(com);
             last_com = com;
             return;
         }
 
-        if (CANFD_GetITStatus(reg->can_base, CANFD_IT_ERROR)  ||
-            CANFD_GetITStatus(reg->can_base, CANFD_IT_BSOFF)  ||
-            CANFD_GetITStatus(reg->can_base, CANFD_IT_ARBLOST)||
-            CANFD_GetITStatus(reg->can_base, CANFD_IT_RXFOFLW)) {
+        if (isr_val & ((1UL << CANFD_IT_ERROR)  |
+                       (1UL << CANFD_IT_BSOFF)  |
+                       (1UL << CANFD_IT_ARBLOST)|
+                       (1UL << CANFD_IT_RXFOFLW))) {
             _err_isr(com);
             last_com = com;
             return;
@@ -529,7 +525,8 @@ BOOLEAN BE_CAN_OpenCan(CAN_CFG_T *cfg)
     s_can[com].diag_ids[0] = 0x74C;
     s_can[com].diag_ids[1] = 0x7DF;
 
-    _gpio_init(com);
+    _pinmux_init(com);
+    _can_clk_enable(com);
 
     if (!_hw_init(com, cfg)) return FALSE;
 
@@ -548,9 +545,10 @@ BOOLEAN BE_CAN_CloseCan(INT8U com)
     reg = BE_CAN_GetRegInfo(com);
     if (!reg) return FALSE;
 
-    CANFD_ITConfig(reg->can_base,
-        CANFD_IT_RXOK | CANFD_IT_TXOK | CANFD_IT_ERROR | CANFD_IT_BSOFF,
-        DISABLE);
+    CANFD_DisableIT(reg->can_base, CANFD_IT_RXOK);
+    CANFD_DisableIT(reg->can_base, CANFD_IT_TXOK);
+    CANFD_DisableIT(reg->can_base, CANFD_IT_ERROR);
+    CANFD_DisableIT(reg->can_base, CANFD_IT_BSOFF);
 
     CANFD_DeInit(reg->can_base);
     memset(&s_can[com], 0, sizeof(CAN_DEV_T));
@@ -577,13 +575,10 @@ BOOLEAN BE_CAN_SendData(INT8U com, CAN_DATA_T *data)
 
     OS_ENTER_CRITICAL();
     if (!(s_can[com].status & CAN_STATUS_SENDING)) {
-        INT8U buf = _txbuf_free(com);
-        if (buf != CANFD_TX_NO_BUFFER) {
-            CAN_DATA_T d;
-            if (_q_get_isr(&s_can[com].send_q, &d)) {
-                if (_hw_send(com, buf, &d))
-                    s_can[com].status |= CAN_STATUS_SENDING;
-            }
+        CAN_DATA_T d;
+        if (_q_get_isr(&s_can[com].send_q, &d)) {
+            if (_hw_send(com, &d))
+                s_can[com].status |= CAN_STATUS_SENDING;
         }
     }
     OS_EXIT_CRITICAL();
@@ -594,7 +589,6 @@ BOOLEAN BE_CAN_SendData(INT8U com, CAN_DATA_T *data)
 BOOLEAN BE_CAN_SendDataDir(INT8U com, CAN_DATA_T *data)
 {
     volatile INT32U sr;
-    INT8U buf;
     BOOLEAN ok;
 
     if (!data || com >= CAN_COM_MAX || !(s_can[com].status & CAN_STATUS_OPEN))
@@ -604,9 +598,7 @@ BOOLEAN BE_CAN_SendDataDir(INT8U com, CAN_DATA_T *data)
     if (s_cb_send) s_cb_send(com, data);
 
     OS_ENTER_CRITICAL();
-    buf = _txbuf_free(com);
-    if (buf == CANFD_TX_NO_BUFFER) { OS_EXIT_CRITICAL(); return FALSE; }
-    ok = _hw_send(com, buf, data);
+    ok = _hw_send(com, data);
     if (ok) s_can[com].status |= CAN_STATUS_SENDING;
     OS_EXIT_CRITICAL();
 
@@ -667,7 +659,7 @@ BOOLEAN BE_CAN_SetFilterList(INT8U com, INT8U idtype, INT8U idnum, INT32U *pfilt
             f.StdIdMask = 0x7FF;
         }
 
-        CANFD_SetFilter(reg->can_base, &f);
+        CANFD_FilterInit(reg->can_base, &f);
     }
 
     return TRUE;
@@ -702,7 +694,7 @@ BOOLEAN BE_CAN_SetFilterMask(INT8U com, INT8U idtype, INT8U idnum,
             f.StdIdMask = pmaskid[i];
         }
 
-        CANFD_SetFilter(reg->can_base, &f);
+        CANFD_FilterInit(reg->can_base, &f);
     }
 
     return TRUE;
@@ -735,7 +727,7 @@ BOOLEAN BE_CAN_SetFilterSingle(INT8U com, INT8U index, INT8U idtype,
         f.StdIdMask = maskid;
     }
 
-    CANFD_SetFilter(reg->can_base, &f);
+    CANFD_FilterInit(reg->can_base, &f);
 
     return TRUE;
 }
@@ -773,8 +765,8 @@ BOOLEAN BE_CAN_BusoffRecovery(INT8U com)
     reg = BE_CAN_GetRegInfo(com);
     if (!reg) return FALSE;
 
-    CANFD_SetOpMode(reg->can_base, CANFD_OPMODE_BR);
-    while (!CANFD_GetFlag(reg->can_base, CANFD_FLAG_NORMAL)) {
+    CANFD_RequestMode(reg->can_base, CANFD_OPMODE_BR);
+    while (!CANFD_IsActiveFlag(reg->can_base, CANFD_FLAG_NORMAL)) {
         ;
     }
 
@@ -793,9 +785,9 @@ BOOLEAN BE_CAN_GetStatus(INT8U com, CAN_STATUS_T *status)
     memset(status, 0, sizeof(CAN_STATUS_T));
     status->busoff  = (s_can[com].status & CAN_STATUS_BUSOFF)  ? TRUE : FALSE;
     status->passive = (s_can[com].status & CAN_STATUS_PASSIVE) ? TRUE : FALSE;
-    status->warning = (CANFD_GetFlag(reg->can_base, CANFD_FLAG_ERRWRN)) ? TRUE : FALSE;
-    status->rec     = (INT8U)((reg->can_base->ECR >> 8) & 0xFF);
-    status->tec     = (INT8U)(reg->can_base->ECR & 0xFF);
+    status->warning = CANFD_IsActiveFlag(reg->can_base, CANFD_FLAG_ERRWRN) ? TRUE : FALSE;
+    status->rec     = CANFD_GetReceiveErrorCounter(reg->can_base);
+    status->tec     = CANFD_GetTransmitErrorCounter(reg->can_base);
 
     return TRUE;
 }

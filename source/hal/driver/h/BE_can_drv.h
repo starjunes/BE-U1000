@@ -20,9 +20,9 @@
 * 宏定义
 ********************************************************************************
 */
-#define CAN_SEND_QUEUE_SIZE      50   /* 发送队列 */
-#define CAN_RECV_NORM_SIZE       80   /* 普通接收队列 */
-#define CAN_RECV_DIAG_SIZE       40   /* 诊断接收队列 */
+#define CAN_SEND_QUEUE_SIZE      8    /* 发送队列 */
+#define CAN_RECV_NORM_SIZE       16   /* 普通接收队列 */
+#define CAN_RECV_DIAG_SIZE       8    /* 诊断接收队列 */
 
 /* 状态标志位 */
 #define CAN_STATUS_OPEN          0x80  /* 已打开 */

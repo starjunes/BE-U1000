@@ -27,6 +27,7 @@
 #define PE_TYPE_DEF          PE_TYPE_YXMMI
 
 #define PERIOD_SCAN          _TICK, 1
+/* 注: PERTICK=1ms，扫描周期 1ms，理论 1000 次/秒 */
 
 /* 消息头 */
 #define RECV_HEAD0           0xAA
@@ -197,6 +198,14 @@ void RecvHandle(INT8U rdata)
     if (((s_rcb.rlen == 0) && (rdata == RECV_HEAD0)) ||
         ((s_rcb.rlen == 1) && (rdata == RECV_HEAD1)) ||
         (s_rcb.rlen >= 2)) {
+        /* 边界检查：防止缓冲区溢出 */
+        if (s_rcb.rlen >= MMI_SIZE_HDL) {
+            s_rcb.rlen = 0;
+            if (rdata == RECV_HEAD0) {
+                s_rcb.rbuf[s_rcb.rlen++] = rdata;
+            }
+            return;
+        }
     	s_rcb.rbuf[s_rcb.rlen++] = rdata;
 		while (s_rcb.rlen >= 9) {
 			if (!HandleFrame()) break;
@@ -230,9 +239,9 @@ static void ScanTmrProc(void *pdata)
         }
 
         ch = recv;
-        ClearWatchdog();
         RecvHandle(ch);
     }
+    ClearWatchdog();
 }
 
 /*******************************************************************

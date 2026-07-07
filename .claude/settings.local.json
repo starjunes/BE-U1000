@@ -37,7 +37,28 @@
       "Bash(dotnet build *)",
       "Bash(dotnet run *)",
       "Bash(taskkill /f /im mmi_host.exe)",
-      "Bash(taskkill /f /im dotnet.exe)"
+      "Bash(taskkill /f /im dotnet.exe)",
+      "Bash(start dotnet *)",
+      "Bash(dotnet publish *)",
+      "Bash(dotnet new *)",
+      "Bash(cp tempform/Form1.Designer.cs /dev/null)",
+      "Bash(ls tempform/)",
+      "Bash(tasklist /FI \"IMAGENAME eq mmi_host.exe\")",
+      "Bash(tasklist /FI \"IMAGENAME eq putty.exe\")",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Stop-Process *)",
+      "Bash(Tools/toolchain/xpack-windows-build-tools/bin/make.exe -f Makefile clean)",
+      "Bash(D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Tools/toolchain/xpack-windows-build-tools/bin/make -C D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/source clean)",
+      "Bash(cd \"D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/source\")",
+      "Bash(D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Tools/toolchain/xpack-windows-build-tools/bin/make.exe clean *)",
+      "Bash(D:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Tools/toolchain/xpack-windows-build-tools/bin/make.exe)",
+      "Bash(/d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Tools/toolchain/xpack-windows-build-tools/bin/make.exe -C /d/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Projects/HAL_examples/CANFD/CANFD_OneBoard_Communication_Polling)",
+      "PowerShell(dfu-util *)",
+      "Bash(/c/msys64/mingw64/bin/dfu-util.exe *)",
+      "Bash(riscv32-none-elf-nm \"d:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/source/output/debug/source.elf\")",
+      "Bash(\"d:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Tools/toolchain/riscv32-none-elf/bin/riscv32-none-elf-nm.exe\" -S --size-sort \"output/debug/source.elf\")",
+      "Bash(sort -k2 -n -r)",
+      "Bash(\"d:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/Tools/toolchain/riscv32-none-elf/bin/riscv32-none-elf-nm.exe\" \"d:/workspace/Russia/mcu-sdk-windows_2.2.0_20260402/source/output/debug/source.elf\")"
     ]
   }
 }

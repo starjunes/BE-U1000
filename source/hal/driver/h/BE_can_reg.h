@@ -14,6 +14,7 @@
 
 #include "os_type.h"
 #include "bmcu_canfd.h"
+#include "bmcu_cru.h"
 
 /*
 ********************************************************************************
@@ -33,13 +34,13 @@ typedef enum {
 ********************************************************************************
 */
 typedef struct {
-    CANFD_TypeDef *can_base;    /* CAN 基地址 */
-    INT8U         tx_port;      /* TX 引脚端口 */
-    INT8U         tx_pin;       /* TX 引脚编号 */
-    INT8U         tx_af;        /* TX 引脚复用 */
-    INT8U         rx_port;      /* RX 引脚端口 */
-    INT8U         rx_pin;       /* RX 引脚编号 */
-    INT8U         rx_af;        /* RX 引脚复用 */
+    CANFD_TypeDef       *can_base;  /* CAN 基地址 */
+    uint8_t              tx_port;   /* TX 引脚端口 (CRU_PORT_x) */
+    uint16_t             tx_pin;    /* TX 引脚位掩码 (CRU_PIN_x) */
+    CRU_PinAF_TypeDef    tx_af;     /* TX 引脚复用 (CRU_PIN_AF_x) */
+    uint8_t              rx_port;   /* RX 引脚端口 (CRU_PORT_x) */
+    uint16_t             rx_pin;    /* RX 引脚位掩码 (CRU_PIN_x) */
+    CRU_PinAF_TypeDef    rx_af;     /* RX 引脚复用 (CRU_PIN_AF_x) */
 } CAN_REG_T;
 
 /*

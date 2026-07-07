@@ -74,6 +74,7 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
     DMA_InitStruct_TypeDef init;
     DMA_StructInit(&init);
 
+    /* Source: peripheral -> fixed address, hardware handshake */
     init.SrcAddress              = ch->periph_addr;
     init.SrcMode                 = DMA_MODE_NORMAL;
     init.SrcIncMode              = DMA_INC_MODE_NO_CHANGE;
@@ -84,6 +85,7 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
     init.SrcHWHandshakePolarity  = DMA_HS_POLARITY_HIGH;
     init.SrcHWHandshakeInterface = (uint8_t)ch->rx_hs;
 
+    /* Destination: memory -> incrementing address, auto reload */
     init.DstAddress              = (uint32_t)rx_buf;
     init.DstMode                 = DMA_MODE_AUTO_RELOAD;
     init.DstIncMode              = DMA_INC_MODE_INCREMENT;
@@ -109,14 +111,14 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
 
     DMA_EnableIT_IntBlock(dma, dma_ch);
 
-    /* Clear interrupts */
+    /* Clear all pending interrupt flags */
     DMA_ClearIT_IntTfr(dma, dma_ch);
     DMA_ClearIT_IntBlock(dma, dma_ch);
     DMA_ClearIT_IntSrcTran(dma, dma_ch);
     DMA_ClearIT_IntDstTran(dma, dma_ch);
     DMA_ClearIT_IntErr(dma, dma_ch);
 
-    /* Enable channel (SDK does this in main, we do it here) */
+    /* Enable channel to start transfer */
     DMA_EnableChannel(dma, dma_ch);
 
     ch->last_rx_dst = (uint32_t)rx_buf;

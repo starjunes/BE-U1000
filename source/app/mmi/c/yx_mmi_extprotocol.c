@@ -1043,11 +1043,14 @@ static void HdlMsg_DN_PE_CMD_1f01(INT16U cmd, INT8U *data, INT16U datalen)
     YX_WriteBYTE_Strm(wstrm, 0x01);
     YX_MMI_DirSend(0x1f01, YX_GetStrmStartPtr(wstrm), YX_GetStrmLen(wstrm));
 
+    /* 0x1F02 回显数据响应 - 长包时上位机解析困难，按需启用 */
+#if 0
     wstrm = YX_STREAM_GetBufferStream();
     YX_WriteLONG_Strm(wstrm, temp_1f01_cnt);
     YX_WriteHWORD_Strm(wstrm, len);
     YX_ReadDATA_Strm(&rstrm, YX_GetStrmPtr(wstrm), len);
     YX_MMI_DirSend(0x1f02, YX_GetStrmStartPtr(wstrm), len + 6);
+#endif
 }
 static void HdlMsg_DN_PE_CMD_1f02(INT16U cmd, INT8U *data, INT16U datalen) { (void)cmd; (void)data; (void)datalen; }
 static void HdlMsg_DN_PE_CMD_1f03(INT16U cmd, INT8U *data, INT16U datalen) { (void)cmd; (void)data; (void)datalen; }

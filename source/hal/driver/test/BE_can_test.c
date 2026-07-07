@@ -13,23 +13,8 @@
 #include <string.h>
 #include "hal_include.h"
 #include "BE_can_drv.h"
+#include "BE_can_test.h"
 #include "bmcu_cru.h"
-
-/*
-********************************************************************************
-* 测试用例定义
-********************************************************************************
-*/
-typedef enum {
-    TEST_CASE_LOOPBACK = 0,     /* 回环模式测试 */
-    TEST_CASE_FILTER,           /* 过滤器测试 */
-    TEST_CASE_CANFD,            /* CAN FD 测试 */
-    TEST_CASE_BUSOFF,           /* BusOff 恢复测试 */
-    TEST_CASE_QUEUE,            /* 队列压力测试 */
-    TEST_CASE_DIAG,             /* 诊断队列测试 */
-    TEST_CASE_SEND_POLICY,      /* 发送策略测试 */
-    TEST_CASE_MAX
-} TEST_CASE_E;
 
 /*
 ********************************************************************************

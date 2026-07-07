@@ -29,5 +29,5 @@ END_TSK_DEF(TSK_ID_DAL)
 BEGIN_TSK_DEF(TSK_ID_APP)
     TSK_INIT_DEF(TSK_ID_APP, YX_APP_InitTsk)
     // TSK_INIT_DEF(TSK_ID_APP, YX_APP_STRESS_Init)  /* UART DMA stress test - disabled */
-    TSK_INIT_DEF(TSK_ID_APP, YX_MMI_TestInit)  /* MMI protocol wrapper test */
+    // TSK_INIT_DEF(TSK_ID_APP, YX_MMI_TestInit)  /* MMI protocol wrapper test - disabled */
 END_TSK_DEF(TSK_ID_APP)

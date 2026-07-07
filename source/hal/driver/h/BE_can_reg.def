@@ -11,4 +11,4 @@
 *******************************************************************************/
 
 /* CAN_DEF(com, can_base, tx_port, tx_pin, tx_af, rx_port, rx_pin, rx_af) */
-CAN_DEF(CAN_COM_0, CANFD0, CRU_PORT_A, 12, 5, CRU_PORT_A, 13, 5)
+CAN_DEF(CAN_COM_0, CANFD0, CRU_PORT_A, CRU_PIN_14, CRU_PIN_AF_3, CRU_PORT_A, CRU_PIN_15, CRU_PIN_AF_3)
