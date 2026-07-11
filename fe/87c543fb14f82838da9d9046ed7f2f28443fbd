@@ -1,0 +1,34 @@
+source/hal/driver/h/BE_dma_drv.h
+  h_0e58adccd67c5a 29-30
+source/hal/driver/c/BE_dma_drv.c
+  s_f80240e2af889e::t_3a1b7b7cfb228d 66-68
+  s_f80240e2af889e::t_1de441e3918fbd 91,101-112
+source/hal/driver/c/BE_uart_drv.c
+  s_f80240e2af889e::t_28a9dce4531bdd 39
+  s_f80240e2af889e::t_74b5bcc05b0a9d 17
+  s_f80240e2af889e::t_72408d63c8b71c 34-35
+  s_f80240e2af889e::t_0f5fd131d1fc2f 223,245,287,291-327,385
+source/app/mmi/c/yx_mmi_com.c
+  s_f80240e2af889e::t_9dec432fb462a1 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "fe87c543fb14f82838da9d9046ed7f2f28443fbd",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
