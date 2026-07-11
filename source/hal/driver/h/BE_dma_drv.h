@@ -26,6 +26,8 @@ typedef struct {
     uint32_t  last_rx_dst;    /* RX sync: last known DMA dest address */
     INT8U     com;            /* Logical channel ID for callback */
     INT8U     dma_inst;       /* DMA instance: 0 = DMA0, 1 = DMA1 */
+    INT8U     isLink;         
+    INT8U     *link_point;         
     BE_DMA_Callback tx_done_cb;  /* Called on TX Block Complete */
     BE_DMA_Callback rx_done_cb;  /* Called on RX Block Complete */
 } BE_DMA_CHN_T;

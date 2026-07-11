@@ -14,6 +14,7 @@
 #include "BE_uart_reg.h"
 #include "BE_uart_drv.h"
 #include "BE_dma_drv.h"
+#include "bmcu_dma.h"
 #include "bmcu_uart.h"
 #include "bmcu_cru.h"
 #include "be_u1000.h"
@@ -30,10 +31,12 @@ typedef struct {
     UART_CFG_T  cfg;            /* Last opened config */
     LOOP_BUF_T  rx_ring;        /* RX ring buffer (app reads) */
     LOOP_BUF_T  tx_ring;        /* TX ring buffer */
-    INT8U      *rx_buf;         /* DMA RX dest buffer (fixed, Auto-Reload) */
+    INT8U      *rx_buf;         /* DMA RX dest buffer 0 (128 bytes) */
+    INT8U      *rx_buf2;        /* DMA RX dest buffer 1 (128 bytes) */
     INT8U      *rx_ring_buf;    /* RX ring buffer memory (separate, larger) */
     INT8U      *tx_buf;         /* TX ring buffer memory */
     BE_DMA_CHN_T dma;           /* DMA channel pair (0 = IT path) */
+    DMA_LLI_TypeDef rx_lli[2];  /* LLI descriptors for RX block chain */
 } UART_DEV_T;
 
 static UART_DEV_T s_uart[UART_COM_MAX];
@@ -217,7 +220,7 @@ void BE_UART_InitDrv(void)
     cfg.baud    = 115200;
     cfg.databit = UART_DATABIT_8;
     cfg.stopbit = UART_STOPBIT_1;
-    cfg.rx_len  = 256;
+    cfg.rx_len  = 128;
     cfg.tx_len  = 1024;
     BE_UART_OpenUart(&cfg);
 #endif
@@ -239,7 +242,7 @@ BOOLEAN BE_UART_OpenUart(UART_CFG_T *cfg)
         BE_UART_CloseUart(com);
     }
 
-    /* Allocate DMA RX buffer (fixed, Auto-Reload target) */
+    /* Allocate DMA RX buffer 0 (size = cfg.rx_len) */
     if (!dev->rx_buf || dev->cfg.rx_len != cfg->rx_len) {
         if (dev->rx_buf) { YX_DYM_Free(dev->rx_buf); dev->rx_buf = 0; }
     }
@@ -281,10 +284,47 @@ BOOLEAN BE_UART_OpenUart(UART_CFG_T *cfg)
         BE_DMA_Register(com, &dev->dma);
     }
 
-    /* ── RX DMA: configure channel but don't enable yet ── */
+    /* ── RX DMA: configure channel + block chain LLI ── */
     if (p->dma_rx != DMA_CH_NONE) {
         dev->dma.rx_ch = (INT32U)p->dma_rx;
         dev->dma.rx_hs = _uart_get_dma_rx_hs(com);
+
+        /* Allocate second RX buffer (DMA block max 255 bytes) for block chain */
+        {
+            INT32U rx_len = (INT32U)dev->cfg.rx_len;
+            INT32U blk_sz = (rx_len > 255) ? 255 : rx_len;  /* DMA hw limit: BLOCK_TS = 8-bit */
+            if (!dev->rx_buf2 || dev->cfg.rx_len != cfg->rx_len) {
+                if (dev->rx_buf2) { YX_DYM_Free(dev->rx_buf2); dev->rx_buf2 = 0; }
+            }
+            if (!dev->rx_buf2) {
+                dev->rx_buf2 = YX_DYM_Alloc(blk_sz);
+            }
+
+            /* Set up LLI descriptors for RX block chain */
+            if (dev->rx_buf2) {
+                uint32_t periph = dev->dma.periph_addr;
+                dev->rx_lli[0].SAR  = periph;
+                dev->rx_lli[0].DAR  = (uint32_t)dev->rx_buf2;
+                dev->rx_lli[0].LLP  = (uint32_t)&dev->rx_lli[1];
+                dev->rx_lli[0].CTL0 = (DMA_DIR_PERIPH_TO_MEMORY |
+                                       (DMA_BURST_LENGTH_1 << DMA_CH_CTL0_SRC_MSIZE_Pos) |
+                                       (DMA_BURST_LENGTH_1 << DMA_CH_CTL0_DST_MSIZE_Pos) |
+                                       (DMA_INC_MODE_NO_CHANGE << DMA_CH_CTL0_SINC_Pos) |
+                                       (DMA_INC_MODE_INCREMENT << DMA_CH_CTL0_DINC_Pos) |
+                                       (DMA_TR_WIDTH_8BITS << DMA_CH_CTL0_STW_Pos) |
+                                       (DMA_TR_WIDTH_8BITS << DMA_CH_CTL0_DTW_Pos));
+                dev->rx_lli[0].CTL1 = (blk_sz << DMA_CH_CTL1_BLOCK_TS_Pos);
+                dev->rx_lli[1].SAR  = periph;
+                dev->rx_lli[1].DAR  = (uint32_t)dev->rx_buf;
+                dev->rx_lli[1].LLP  = (uint32_t)&dev->rx_lli[0];
+                dev->rx_lli[1].CTL0 = dev->rx_lli[0].CTL0;
+                dev->rx_lli[1].CTL1 = (blk_sz << DMA_CH_CTL1_BLOCK_TS_Pos);
+
+                dev->dma.isLink     = 1;
+                dev->dma.link_point = (INT8U *)&dev->rx_lli[0];
+            }
+        }
+
         BE_DMA_InitRx(&dev->dma, dev->rx_buf, dev->cfg.rx_len);
     }
 
@@ -342,6 +382,7 @@ BOOLEAN BE_UART_CloseUart(INT8U com)
     }
 
     if (dev->rx_buf)      { YX_DYM_Free(dev->rx_buf); dev->rx_buf = 0; }
+    if (dev->rx_buf2)     { YX_DYM_Free(dev->rx_buf2); dev->rx_buf2 = 0; }
     if (dev->rx_ring_buf) { YX_DYM_Free(dev->rx_ring_buf); dev->rx_ring_buf = 0; }
     if (dev->tx_buf)      { YX_DYM_Free(dev->tx_buf); dev->tx_buf = 0; }
 

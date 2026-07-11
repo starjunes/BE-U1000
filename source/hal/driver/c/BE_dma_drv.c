@@ -63,6 +63,9 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
 {
     if (!ch || !ch->rx_ch || !rx_buf || !rx_len) return;
 
+    /* DMA hw limit: BLOCK_TS is 8-bit, max 255 bytes per block */
+    if (rx_len > 255) rx_len = 255;
+
     DMA_TypeDef *dma = _dma_base(ch->dma_inst);
     DMA_Channels_TypeDef dma_ch = (DMA_Channels_TypeDef)ch->rx_ch;
 
@@ -85,9 +88,8 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
     init.SrcHWHandshakePolarity  = DMA_HS_POLARITY_HIGH;
     init.SrcHWHandshakeInterface = (uint8_t)ch->rx_hs;
 
-    /* Destination: memory -> incrementing address, auto reload */
+    /* Destination: memory -> incrementing address */
     init.DstAddress              = (uint32_t)rx_buf;
-    init.DstMode                 = DMA_MODE_AUTO_RELOAD;
     init.DstIncMode              = DMA_INC_MODE_INCREMENT;
     init.DstTransferWidth        = DMA_TR_WIDTH_8BITS;
     init.DstBurstLength          = DMA_BURST_LENGTH_1;
@@ -96,10 +98,21 @@ void BE_DMA_InitRx(BE_DMA_CHN_T *ch, INT8U *rx_buf, INT32U rx_len)
     init.DstHWHandshakePolarity  = DMA_HS_POLARITY_HIGH;
     init.DstHWHandshakeInterface = 0U;
 
+    if (ch->isLink && ch->link_point) {
+        /* Block chaining mode: LLI descriptors, normal (no auto-reload) */
+        init.DstMode             = DMA_MODE_NORMAL;
+        init.DstLinkedListCtrl   = ENABLE;
+        init.LinkedListPointer   = (uint32_t)ch->link_point;
+    } else {
+        /* Auto-reload single buffer */
+        init.DstMode             = DMA_MODE_AUTO_RELOAD;
+        init.DstLinkedListCtrl   = DISABLE;
+        init.LinkedListPointer   = 0x0UL;
+    }
+
     init.Direction               = DMA_DIR_PERIPH_TO_MEMORY;
     init.Priority                = DMA_PRIORITY_7;
     init.FIFOMode                = DMA_FIFO_MODE_0;
-    init.LinkedListPointer       = 0x0UL;
     init.NbData                  = (uint32_t)rx_len;
 
     DMA_Init(dma, dma_ch, &init);
