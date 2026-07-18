@@ -1,0 +1,24 @@
+source/hal/driver/c/BE_uart_drv.c
+  s_f80240e2af889e::t_94fe89b0de1f54 400
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "040837d7a874b05127bc298d577bcfe347a945b0",
+  "prompts": {},
+  "humans": {
+    "h_0e58adccd67c5a": {
+      "author": "liujun <liujun@yaxon.com>"
+    }
+  },
+  "sessions": {
+    "s_f80240e2af889e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de8768b7-4657-469a-933d-eefe08f4952f",
+        "model": "unknown"
+      },
+      "human_author": "liujun <liujun@yaxon.com>"
+    }
+  }
+}
