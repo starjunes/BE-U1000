@@ -397,7 +397,7 @@ INT32S BE_UART_ReadChar(INT8U com)
     if (!(dev->status & _OPEN)) return -1;
 
     /* DMA callback copies data; ring buffer already has available bytes */
-    return YX_ReadLoopBuffer(&dev->rx_ring);
+    return YX_ReadLoopBuffer(&dev->rx_ring_buf);
 }
 
 BOOLEAN BE_UART_WriteChar(INT8U com, INT8U data)
